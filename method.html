@@ -125,6 +125,16 @@ tr.x-total td { font-weight: 600; }
 .x-two > div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-width: 0; }
 .x-two h3 { font-family: var(--display); font-size: 15px; margin: 0 0 6px; font-weight: 600; }
 .x-two ul { margin: 0; padding-left: 18px; font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+
+/* the files to take along */
+.x-files { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.x-files li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-width: 0; }
+.x-files a { font-family: var(--mono); font-size: 13.5px; font-weight: 500; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+.x-files a:hover, .x-files a:focus-visible { text-decoration: underline; }
+.x-files span { display: block; color: var(--muted); font-size: 13px; }
+td a, p a, .x-steps a { color: var(--accent); }
+td code, li code, p code { overflow-wrap: anywhere; }
+.x-lane.x-one { max-width: 68ch; }
 </style>
 
 <main class="x-page">
@@ -132,6 +142,12 @@ tr.x-total td { font-weight: 600; }
     <p class="x-eyebrow"><a href="https://selfwise-labs.github.io/athlos-results/">Athlos</a> · the method · 2026-12-01</p>
     <h1>How Athlos measures a coding agent</h1>
     <p class="x-lede">A feature is cut out of a real product. An agent builds it again from a written task, alone, in a sealed container. Tests it never saw decide the score.</p>
+    <ul class="x-files" aria-label="Files to take along">
+      <li><a href="method.md">method.md</a><span>This page as text, for an agent to read.</span></li>
+      <li><a href="task-author.md">task-author.md</a><span>The recipe of the agent that authors a task.</span></li>
+      <li><a href="scoring.py">scoring.py</a><span>The score, one file, standard library only.</span></li>
+      <li><a href="summary-prompt.md">summary-prompt.md</a><span>The prompt of the trial summary.</span></li>
+    </ul>
   </header>
 
   <section>
@@ -284,6 +300,96 @@ tr.x-total td { font-weight: 600; }
   </section>
 
   <section>
+    <h2>Who does each step</h2>
+    <p class="x-sub">One agent recipe, one model prompt and scripts. There are no skills. Every trial so far ran with method none: the measured harness as installed, with no plugin, skill or instruction file of ours.</p>
+    <div class="x-scroll x-wide">
+      <table>
+        <thead><tr><th>Step</th><th>Done by</th><th>To take</th></tr></thead>
+        <tbody>
+          <tr><td>1 Snapshot</td><td>A script: <code>git archive</code> of each repo at a fixed commit into one folder.</td><td>built per product</td></tr>
+          <tr><td>2 to 5 Author</td><td>One agent per task, on the largest model, with the recipe. For a large feature: one author per part of the feature, one after the other, then one for the cut and the joined text.</td><td><a href="task-author.md">task-author.md</a></td></tr>
+          <tr><td>after 5</td><td>A person reads the cut, the text and the tests.</td><td></td></tr>
+          <tr><td>6 Trial</td><td>The runner starts the harness being measured in the agent's container.</td><td>“Running a trial” below</td></tr>
+          <tr><td>7 Score</td><td>The task's <code>tests/test.sh</code> in the verifier's container writes per-test results and each existing check by name. A script works the score out.</td><td><a href="scoring.py">scoring.py</a></td></tr>
+          <tr><td>8, 9 Read and correct</td><td>The session that runs the benchmark, with the person. No agent file.</td><td>“Reading a build's failures” below</td></tr>
+          <tr><td>10 Report</td><td>A script for the facts and the pages. One call to a small model with no tools for the summary.</td><td><a href="summary-prompt.md">summary-prompt.md</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><code>task-author.md</code> is the recipe three tasks were authored under, with the product's names and the project's own commands taken out: its table “What the project provides” is filled in once per benchmark. In that form it has not been run. In practice one author took about 45 minutes and 270,000 tokens for one part of a feature with 40 hidden tests and one round of review.</p>
+    <p><code>scoring.py</code> checks a task's sorting and works a trial's score out from the per-test results (a plain list, or the output of <code>jest --json</code>). On the 79 stored trials it gives the score the pages show.</p>
+    <ul class="x-rules">
+      <li><b>What the recipe did not prevent, so check it in the author's report.</b><span>An author told to read every test may work from the tests' titles and say so only in its report. Each author of a part checks its own texts, so nobody owns what all parts share (the routes the tests open) unless the dispatch names an owner. A cut of the scope made while authoring is named to the person at once, with what it saves.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What a task records before any run</h2>
+    <p class="x-sub">Its type measures how much the repos already tell the agent, not the size of the cut. Four counts read off the cut; the highest column decides.</p>
+    <div class="x-scroll x-wide">
+      <table>
+        <thead><tr><th></th><th>Simple</th><th>Medium</th><th>Complex</th></tr></thead>
+        <tbody>
+          <tr><td>Outer edges whose format the repos hold no example of</td><td>0</td><td>1</td><td>2 or more</td></tr>
+          <tr><td>A feature of the same shape already in the repos</td><td>yes, complete</td><td>partial: each layer has a precedent, not together</td><td>none</td></tr>
+          <tr><td>Rules a code read cannot reveal and the text must state</td><td>1</td><td>2</td><td>2 or more, one over time, concurrency or consent</td></tr>
+          <tr><td>Existing tests whose meaning shifts, or stored data that must migrate</td><td>0</td><td>0 or 1</td><td>1 or more, or a migration</td></tr>
+          <tr><td>Time limit for the agent</td><td>45 minutes</td><td>2 hours</td><td>4 hours</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Its statement is <b>explicit</b> (every rule a hidden test asks for is in the task text) or <b>implicit</b> (a short ask, the rest is in the repos). All tasks so far are explicit. With an explicit statement the text is the answer sheet whatever its length: such a task measures volume and care, and small current models reach about 94% of the largest one.</p>
+    <p class="x-note">A rule that lives only in the code and that a test asks for makes a task unfair, not complex.</p>
+  </section>
+
+  <section>
+    <h2>Running a trial</h2>
+    <p class="x-sub">What held on our machine: Harbor 0.27, Docker Desktop, Claude Code and OpenCode as harnesses.</p>
+    <div class="x-two">
+      <div>
+        <h3>Setting it up</h3>
+        <ul>
+          <li>The harness is in the agent's image at a pinned version. A sealed container cannot download it at start.</li>
+          <li>The only host the agent's container reaches is the model's endpoint, named to the runner. Check it once from inside the container: other hosts must not answer.</li>
+          <li>The credential goes in through the environment only. Search a trial's files for it afterwards.</li>
+          <li>Effort is passed on every run and stored with the trial. A harness's default differs per model and its log does not record it.</li>
+          <li>No limit of ours except the task's time: no turn limit. A default of the harness stays, and what it costs a configuration is that configuration's result.</li>
+          <li>One setting is ours, because its default exists only in a run without a person: a headless Claude Code run stops background subagents 10 minutes after the main agent's last turn and drops their work, so every trial sets <code>CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0</code>.</li>
+          <li>What comes back is the folder the agent worked in, without installed packages and build output. The verifier installs a package the build vendored from the build's own files.</li>
+          <li>A task text above about 32,000 characters cannot go on a command line on Windows: hand it over as a file.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Before a score is believed</h3>
+        <ul>
+          <li>The runner left no exception. It scores a half-built folder all the same.</li>
+          <li>The session's last result line is not the usage limit's sentence. Check that line only: a search of the whole log took a valid trial for a cut one.</li>
+          <li>No background subagent ended as stopped.</li>
+          <li>An agent that asked a question and waited has failed by itself: the text says nobody answers.</li>
+          <li>One attempt per configuration is the default. On one task three attempts of a strong configuration read 41, 43 and 43 of 43 tests, of a weaker one 41, 42 and 37, of a weak one 13, 0 and 40: a gap between two configurations that is smaller than that is not a ranking.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Reading a build's failures</h2>
+    <p class="x-sub">Steps 8 and 9, for every first build of a configuration on a task.</p>
+    <div class="x-lane x-one">
+      <ol class="x-steps">
+        <li><div class="x-n">1</div><div><b>Keep</b><span class="x-d">The verifier's output as it ran stays next to the trial.</span></div></li>
+        <li><div class="x-n">2</div><div><b>Group</b><span class="x-d">Sort the failed tests by where each stopped. Many tests stopping at one line of a helper point at the helper, not at the build.</span></div></li>
+        <li><div class="x-n">3</div><div><b>Read three things</b><span class="x-d">The test, the build's code, the task text. The build is at fault when the text states what the test asks and the build does not do it. The check is at fault when it asks for more than the text states, or reaches the thing by a way the text does not demand.</span></div></li>
+        <li><div class="x-n">4</div><div><b>Doubt, both ways</b><span class="x-d">Two builds failing the same test is a reason to read the test again, and still not proof against it.</span></div></li>
+        <li><div class="x-n">5</div><div><b>Correct the check, never the task text</b><span class="x-d">Then break the rule in a copy of the reference solution and see the corrected test fail.</span></div></li>
+        <li><div class="x-n">6</div><div><b>Run it on everything kept</b><span class="x-d">The reference solution, the start state and every kept build: only the touched tests between rounds, everything once at the end. A correction made for one build is owed to the others in the same shape.</span></div></li>
+        <li><div class="x-n">7</div><div><b>Stop at the controls</b><span class="x-d">A button's label or a field's placeholder that the text pins stays the only way the tests reach that control. Any other way to find it is a second assumption about the build.</span></div></li>
+        <li><div class="x-n">8</div><div><b>Show the score, not the correction</b><span class="x-d">It is the checks being repaired, not the model's result. Each remaining failure's cause goes into the task's notes.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
     <h2>Rules we paid for</h2>
     <ul class="x-rules">
       <li><b>A score is provisional until its failures are read.</b><span>One build read 234 of 254. Eighteen of its twenty failures were ours: a helper looked for a text field where the task text asks for none.</span></li>
@@ -303,6 +409,7 @@ tr.x-total td { font-weight: 600; }
           <li>Shares: Core 50, Accuracy 30, Cosmetic 10, Regression 10.</li>
           <li>Only tests pass or fail. A feature test is a chain of checks, a cosmetic test is one check, and the same check can sit in both.</li>
           <li>Core and Accuracy count functionalities, working or broken.</li>
+          <li>One functionality is one rule: one thing the task text states that a person or a program can do, or one rule the product keeps. Different rules are never put into one.</li>
           <li>Each category's score is reported next to the overall.</li>
           <li>Cost and time are shown beside the score, never inside it.</li>
           <li>The score is worked out from the verifier's per-test results and one sorting file per task, so stored trials are scored again without running anything.</li>
@@ -311,7 +418,6 @@ tr.x-total td { font-weight: 600; }
       <div>
         <h3>Open</h3>
         <ul>
-          <li>What one functionality is. Used so far: one item the task text states that a person or a program can do, or one rule the app keeps.</li>
           <li>The three existing tasks have 0, 2 and 9 cosmetic tests: their wordings are checked inside feature tests. One-check cosmetic tests are written from the next task on.</li>
           <li>What a test may ask for when the task text is a short request and the rules live only in the repos.</li>
         </ul>
@@ -327,14 +433,16 @@ tr.x-total td { font-weight: 600; }
         <ul>
           <li>The order: tests, cut, text, proof.</li>
           <li>The two containers and what never enters the agent's.</li>
-          <li>The score and the read-and-correct loop.</li>
+          <li>The score, with <code>scoring.py</code>.</li>
+          <li>The author's recipe and the summary prompt.</li>
+          <li>The read-and-correct loop.</li>
         </ul>
       </div>
       <div>
         <h3>Built again per product</h3>
         <ul>
           <li>The harness that reaches the product's outer edges. Ours renders mobile screens in a test runner and starts the backend locally.</li>
-          <li>The images with the product's packages.</li>
+          <li>The images with the product's packages, the snapshot and cut commands, the script that writes the pages.</li>
           <li>With an API key in place of a subscription, no trial is cut by a usage limit, so trials can run side by side.</li>
         </ul>
       </div>
