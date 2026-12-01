@@ -137,6 +137,12 @@ th[aria-sort="descending"] .r-sortbtn::after { content: "\2193"; opacity: 1; col
 .r-ph { fill: transparent; cursor: pointer; outline: none; }
 .r-ph:focus-visible { stroke: var(--accent); stroke-width: 2; }
 .r-tipbox b, .r-tipbox span { display: block; }
+.r-tipbox { white-space: pre-line; }
+/* The front table's Surprise column: a yellow sign with its word, or a quiet tick. */
+.r-flag { display: inline-flex; align-items: center; gap: 5px; font-size: 0.8rem; padding: 2px 9px; border-radius: 999px; border: 1px solid transparent; color: var(--muted); white-space: nowrap; cursor: help; }
+.r-flag-on { background: var(--warn-bg); border-color: var(--warn-line); color: var(--ink); font-weight: 600; }
+.r-flag-ok, .r-flag-na { padding-left: 0; }
+.r-flag:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* the task page's table: three attempt rows per configuration */
 .r-att tbody { border-top: 2px solid var(--line); }
