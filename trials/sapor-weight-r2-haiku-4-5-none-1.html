@@ -105,9 +105,7 @@ th[aria-sort="descending"] .r-sortbtn::after { content: "\2193"; opacity: 1; col
 .r-fitem b { font-weight: 600; }
 .r-fitem span { display: block; }
 .r-off { display: none !important; }
-.r-types { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 0.86rem; }
-.r-type { display: inline-flex; align-items: center; gap: 5px; color: var(--ink); cursor: pointer; }
-.r-type input { margin: 0; }
+.r-types .r-fmenu { width: 220px; }
 
 /* the task page's table: three attempt rows per configuration */
 .r-att tbody { border-top: 2px solid var(--line); }
@@ -136,6 +134,9 @@ th[aria-sort="descending"] .r-sortbtn::after { content: "\2193"; opacity: 1; col
 .r-sq-ok { background: var(--good); }
 .r-sq-no { background: var(--surface); border: 2px solid var(--bad); }
 .r-front th.r-cfg { text-align: left; }
+/* The cost column takes the width the other columns leave, with its number at the left, next to the score. */
+.r-front .r-rest { width: 100%; }
+.r-front .r-rest .r-meter { justify-items: start; }
 .r-feature { min-width: 300px; }
 .r-key .r-sq { vertical-align: -2px; margin: 0 3px 0 6px; }
 .r-sq:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
