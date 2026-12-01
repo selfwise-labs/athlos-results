@@ -107,6 +107,37 @@ th[aria-sort="descending"] .r-sortbtn::after { content: "\2193"; opacity: 1; col
 .r-off { display: none !important; }
 .r-types .r-fmenu { width: 220px; }
 
+/* The front page: no box around all of it, a box per view, and the filters above the boxes. */
+.r-open { background: none; border: 0; border-radius: 0; }
+.r-open > .r-body { padding: 0; gap: 14px; }
+.r-box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.r-box > * { margin: 0; }
+.r-box > h2 { margin-top: 0; }
+.r-top { margin-top: 4px; }
+
+/* The chart: filled dots are on the front, hollow ones are not; names and numbers stay in the text colours. */
+.r-pick { display: inline-flex; align-items: center; gap: 6px; font-size: 0.86rem; color: var(--muted); }
+.r-pick select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; max-width: 100%; }
+.r-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.84rem; color: var(--muted); }
+.r-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.r-dot { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.r-dot-on { background: var(--c1); }
+.r-dot-off { border: 1.5px solid var(--muted); }
+.r-dot-line { width: 16px; height: 2px; border-radius: 1px; background: var(--c1); }
+.r-plot svg { display: block; width: 100%; overflow: visible; }
+.r-pg { stroke: var(--soft); stroke-width: 1; }
+.r-px { stroke: var(--line); stroke-width: 1; }
+.r-pt { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.r-pa { fill: var(--muted); font-size: 12px; font-weight: 600; }
+.r-pl { fill: none; stroke: var(--c1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.r-pon { fill: var(--c1); stroke: var(--surface); stroke-width: 2; }
+.r-poff { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; }
+.r-pn { fill: var(--muted); font-size: 12px; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.r-pn-on { fill: var(--ink); font-weight: 600; }
+.r-ph { fill: transparent; cursor: pointer; outline: none; }
+.r-ph:focus-visible { stroke: var(--accent); stroke-width: 2; }
+.r-tipbox b, .r-tipbox span { display: block; }
+
 /* the task page's table: three attempt rows per configuration */
 .r-att tbody { border-top: 2px solid var(--line); }
 .r-att tbody:first-of-type { border-top: 0; }
@@ -527,5 +558,6 @@ details.r-more > * + * { margin-top: 8px; }
   window.addEventListener('scroll', hide, { passive: true });
 })();
 </script>
+
 
 </html>
