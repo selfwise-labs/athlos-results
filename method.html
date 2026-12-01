@@ -352,7 +352,7 @@ td code, li code, p code { overflow-wrap: anywhere; }
           <li>The harness is in the agent's image at a pinned version. A sealed container cannot download it at start.</li>
           <li>The only host the agent's container reaches is the model's endpoint, named to the runner. Check it once from inside the container: other hosts must not answer.</li>
           <li>The credential goes in through the environment only. Search a trial's files for it afterwards.</li>
-          <li>Effort is passed on every run and stored with the trial. A harness's default differs per model and its log does not record it.</li>
+          <li>Effort is passed on every run and stored with the trial. A harness's default differs per model and its log does not record it. A harness may also send no effort at all, and then the provider's default applies, which differs per model too: check what the harness sends before the first trial.</li>
           <li>No limit of ours except the task's time: no turn limit. A default of the harness stays, and what it costs a configuration is that configuration's result.</li>
           <li>One setting is ours, because its default exists only in a run without a person: a headless Claude Code run stops background subagents 10 minutes after the main agent's last turn and drops their work, so every trial sets <code>CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0</code>.</li>
           <li>What comes back is the folder the agent worked in, without installed packages and build output. The verifier installs a package the build vendored from the build's own files.</li>

@@ -178,7 +178,8 @@ What held on our machine (Harbor 0.27, Docker Desktop, Claude Code and OpenCode 
   from inside the container: other hosts must not answer.
 - The credential goes in through the environment only. Search a trial's files for it afterwards.
 - Effort is passed on every run and stored with the trial. A harness's default differs per model and its
-  log does not record it.
+  log does not record it. A harness may also send no effort at all, and then the provider's default applies,
+  which differs per model too: check what the harness sends before the first trial.
 - No limit of ours except the task's time: no turn limit. A default of the harness stays, and what it costs
   a configuration is that configuration's result. One setting is ours, because its default exists only in a
   run without a person: a headless Claude Code run stops background subagents 10 minutes after the main
