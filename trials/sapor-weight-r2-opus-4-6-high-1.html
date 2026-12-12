@@ -262,6 +262,29 @@ details.r-more > * + * { margin-top: 8px; }
 .r-plan td.r-crit { white-space: normal; min-width: 7.5em; max-width: 12em; font-variant-numeric: tabular-nums; }
 .r-plan td.r-crit b { font-weight: 600; }
 .r-plan td.r-attn { white-space: normal; min-width: 7em; max-width: 10em; }
+/* The Reasoning table: a group of criteria opens into its criteria, a criterion into its data points. */
+.r-plan .r-shut { display: none; }
+.r-openbtn { font: 600 0.8rem/1 var(--mono); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; width: 18px; height: 18px; padding: 0; margin-left: 5px; cursor: pointer; vertical-align: bottom; }
+.r-openbtn:hover, .r-openbtn[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
+.r-openbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.r-allbtn { font: inherit; font-size: 0.86rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+.r-allbtn:hover { border-color: var(--accent); color: var(--accent); }
+.r-allbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.r-allrow { margin: 6px 0 2px; }
+.r-reason th, .r-reason td { vertical-align: middle; }
+.r-reason thead th { vertical-align: bottom; }
+.r-reason .r-total b { font-size: 1.05rem; }
+.r-reason .r-c, .r-reason .r-p { background: var(--soft); }
+.r-reason .r-p { font-size: 0.88rem; }
+.r-reason thead th.r-p { min-width: 6.4em; max-width: 9em; }
+.r-reason thead th.r-p { font-size: 0.72rem; letter-spacing: 0; text-transform: none; font-weight: 500; }
+.r-reason td[data-tip] { cursor: help; }
+.r-reason .r-cfg { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+.r-scoretab { max-width: 760px; }
+.r-scoretab th, .r-scoretab td { white-space: normal; }
+.r-scoretab th[scope="row"] { font-weight: 400; }
+.r-scoretab .r-in1 { padding-left: 24px; }
+.r-scoretab .r-in2 { padding-left: 44px; color: var(--muted); }
 .r-subcrit { table-layout: fixed; max-width: 980px; }
 .r-subcrit th, .r-subcrit td { white-space: normal; }
 .r-subcrit thead th:first-child { width: 46%; }
@@ -293,6 +316,9 @@ details.r-more > * + * { margin-top: 8px; }
   .r-cards .r-cat { justify-items: start; }
   .r-cards .r-score .r-strip { flex-basis: 100%; flex-wrap: wrap; }
   .r-cards .r-meter { justify-items: start; max-width: 140px; }
+  .r-allrow { display: none; }
+  .r-reason .r-cfg { position: static; }
+  .r-reason .r-c, .r-reason .r-p { background: none; }
 }
 </style>
 <header class="r-site"><nav class="r-sitein" aria-label="Athlos"><a class="r-brand" href="../index.html">Athlos</a><div class="r-tabs"><a class="r-tab r-tabon" href="../index.html" aria-current="true">Execution</a><a class="r-tab" href="../reasoning.html">Reasoning</a></div><a class="r-tab r-how" href="../method.html">How Athlos measures</a></nav></header>
@@ -349,6 +375,7 @@ details.r-more > * + * { margin-top: 8px; }
   window.addEventListener('scroll', hide, { passive: true });
 })();
 </script>
+
 
 
 </html>
