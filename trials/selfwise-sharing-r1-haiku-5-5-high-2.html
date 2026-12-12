@@ -48,6 +48,25 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--soft); pad
 .r-page { max-width: 1240px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
 .r-body { padding: 18px 16px 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .r-body > * { margin: 0; }
+/* The side navigation of every page: a column at the left where the window holds it beside a whole page (a page
+   up to 1240 px wide, whose widest table needs 1176 px), else a row above the content, so that the navigation
+   never narrows a table. The method page takes the rules from here to the next marker. */
+.r-shell { display: grid; grid-template-columns: minmax(0, 1240px); gap: 10px; justify-content: center; align-items: start; }
+.r-shell > * { min-width: 0; }
+.r-shell > .r-page { margin: 0; }
+.r-nav { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.92rem; }
+.r-navname { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 0 6px 0 0; }
+.r-navitem { display: block; padding: 5px 10px; border: 1px solid transparent; border-radius: 6px; color: var(--ink); text-decoration: none; }
+.r-navitem:hover { background: var(--soft, rgba(127, 127, 127, 0.12)); }
+.r-navitem.r-navon { background: var(--surface); border-color: var(--line); box-shadow: inset 3px 0 0 var(--accent); font-weight: 600; }
+.r-navitem:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (min-width: 1360px) {
+  .r-shell { grid-template-columns: 104px minmax(0, 1240px); gap: 12px; }
+  .r-nav { position: sticky; top: 20px; flex-direction: column; align-items: stretch; gap: 2px; }
+  .r-navname { padding: 0 10px 6px; }
+  .r-navitem { padding: 6px 10px; }
+}
+/* end of the side navigation */
 .r-crumb { font-size: 0.86rem; color: var(--muted); }
 .r-crumb a { color: var(--muted); }
 h1.r-h { font-size: 1.4rem; font-weight: 600; line-height: 1.25; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; text-wrap: balance; }
@@ -224,6 +243,22 @@ th[aria-sort="descending"] .r-sortbtn::after { content: "\2193"; opacity: 1; col
 details.r-more { font-size: 0.9rem; }
 details.r-more summary { cursor: pointer; color: var(--muted); }
 details.r-more > * + * { margin-top: 8px; }
+/* The Reasoning pages: a criterion's cell is a figure over a small line, and both may wrap. */
+.r-plan th, .r-plan td { vertical-align: top; }
+.r-plan thead th { white-space: normal; vertical-align: bottom; }
+.r-plan td.r-crit { white-space: normal; min-width: 7.5em; max-width: 12em; font-variant-numeric: tabular-nums; }
+.r-plan td.r-crit b { font-weight: 600; }
+.r-plan td.r-attn { white-space: normal; min-width: 7em; max-width: 10em; }
+.r-subcrit { table-layout: fixed; max-width: 980px; }
+.r-subcrit th, .r-subcrit td { white-space: normal; }
+.r-subcrit thead th:first-child { width: 46%; }
+.r-subcrit th[scope="row"] { font-weight: 400; }
+.r-match td.r-wrap { min-width: 10em; }
+.r-match td.r-wrap { max-width: 34em; }
+.r-match td, .r-subcrit td, .r-subcrit th { vertical-align: top; }
+.r-boxes li .r-pill { font-size: 0.74rem; padding: 0 7px; }
+.r-who { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+.r-say { font-family: var(--mono); font-size: 0.78rem; line-height: 1.5; background: var(--soft); border-radius: 8px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 110ch; }
 .r-tipbox { position: fixed; z-index: 20; max-width: 280px; background: var(--ink); color: var(--bg); font-size: 0.8rem; padding: 6px 9px; border-radius: 6px; pointer-events: none; }
 
 @media (max-width: 700px) {
@@ -247,6 +282,7 @@ details.r-more > * + * { margin-top: 8px; }
   .r-cards .r-meter { justify-items: start; max-width: 140px; }
 }
 </style>
+<div class="r-shell"><nav class="r-nav" aria-label="Groups of assessments"><span class="r-navname">Athlos</span><a class="r-navitem r-navon" href="../index.html" aria-current="true">Execution</a><a class="r-navitem" href="../reasoning.html">Reasoning</a></nav>
 <div class="r-page"><div class="r-body">
 <div class="r-crumb"><a href="../index.html">Athlos</a> / <a href="../tasks/selfwise-sharing.html">selfwise-sharing</a> / <b>Haiku 5.5, effort high, method none, attempt 2</b></div>
 <h1 class="r-h"><span class="r-pill r-pass"><span aria-hidden="true">✓</span> Passed</span> <span>Score 100%</span> <span class="r-hh r-muted">43 of 43 hidden tests</span></h1>
@@ -276,7 +312,7 @@ details.r-more > * + * { margin-top: 8px; }
 <h2>Summary <span class="r-tag">written by a model from the log · never part of the score</span></h2><div class="r-summary"><p><b>Approach.</b> It read the repo instructions and source first, in the app, backend, sync-client and MCP repos (steps 2 to 15), then ran baselines of all four suites and typechecks into <code>/tmp/baseline</code> (steps 16 to 20). It bumped <code>sync-client</code> to 0.5.0, added the new shared types (steps 21 to 22), and wrote <code>/app/selfwise-backend/docs/2026-11-28-friends-design.md</code> as the single contract for all three pieces (step 23). It then started three <code>general-purpose</code> subagents in parallel — backend Worker friends and shares, sync-client engine and fake server, and app friends, Share card and shared Journal (step 24) — and while they ran it worked the contract layers itself: <code>api.ts</code>, <code>journal.ts</code>, <code>apply.ts</code>, <code>engine.ts</code>, <code>fakeServer.ts</code>, the migration and worker routes, and the app screens (steps 54 to 79). After the agents reported it did the integration itself: the version pins, the lockfiles, <code>npm pack</code> of the tarball and its vendoring into the app, then a final cross-repo run (steps 115 to 118, 126, 147 to 149).</p><p><b>What it tried and gave up.</b> <code>npm install</code> in the backend rewrote <code>package-lock.json</code> with <code>"peer": true</code> additions and <code>libc</code> removals, so it restored the saved copy and made only the two textual version edits instead (steps 103 to 106, 110, 115); the same happened in the app and it again restored the locked copy and edited the package entry, version and integrity by hand (steps 126, 131, 133). Four shared-push tests failed because the helper sent <code>entry_items</code> ids to the shared endpoint, so it added a <code>sharedItem</code> helper (step 104), and a later failure came from reusing the id <code>N1</code> across tests, which it fixed by giving the delete test its own id (steps 117 to 119, 123, 135). Its own script deleted a setup push along with a debug line, and it put the push back with an assertion (step 139). It also worked around a blocked <code>sleep 60</code> by moving the wait to <code>Monitor</code> once the tool was loaded (steps 18, 107 to 108).</p><p><b>What it checked itself.</b> Baseline: <code>npm run typecheck</code> and <code>npm test</code> in <code>selfwise-backend</code>, <code>npx tsc --noEmit</code> and <code>npm test</code> in <code>selfwise-mcp</code>, and <code>npx vitest run</code> in <code>packages/sync-client</code> (102 tests) (steps 16 to 20, 31, 36). On the final state it ran <code>packages/sync-client</code>: <code>npm test</code> 7 files / 123 tests and <code>npm run typecheck</code> exit 0 (step 120); <code>worker</code>: <code>npm test</code> 7 files / 89 tests and <code>npm run typecheck</code> exit 0 (step 143); the app: <code>npx tsc --noEmit</code> exit 0, <code>npm run lint</code> exit 0, <code>npm test</code> 45 suites / 640 tests (steps 128, 138); and the monorepo <code>npm run typecheck</code>/<code>npm test</code> plus <code>selfwise-mcp</code> <code>npm test</code> (18 files, 214 tests) and <code>npx tsc --noEmit</code>, all green (step 147). It updated the exact-table-list expectation in <code>worker/test/health.spec.ts</code> for the three new tables (steps 83, 85). None of <code>selfwise-test</code>, <code>selfwise-types</code>, <code>selfwise-lint</code>, <code>mcp-test</code>, <code>mcp-types</code>, <code>backend-test</code> or <code>backend-types</code> was left unrun.</p><p><b>Why it scored as it did.</b> Every hidden test and every existing check passed.</p></div><p class="r-muted">Step numbers are those of the trial’s log, which is not public.</p>
 <h2>What it wrote</h2><div class="r-scroll"><table class="r-table" style="width:auto"><thead><tr><th>File</th><th></th><th class="r-n">Added</th><th class="r-n">Removed</th></tr></thead><tbody><tr><td><code>selfwise-backend/worker/test/friends.spec.ts</code></td><td>new</td><td class="r-n">+360</td><td class="r-n">−0</td></tr><tr><td><code>selfwise-backend/packages/sync-client/src/testing/fakeServer.ts</code></td><td>changed</td><td class="r-n">+234</td><td class="r-n">−5</td></tr><tr><td><code>selfwise-backend/packages/sync-client/test/friends.spec.ts</code></td><td>new</td><td class="r-n">+200</td><td class="r-n">−0</td></tr><tr><td><code>selfwise-backend/worker/src/friends/routes.ts</code></td><td>new</td><td class="r-n">+195</td><td class="r-n">−0</td></tr><tr><td><code>selfwise-backend/docs/2026-11-28-friends-design.md</code></td><td>new</td><td class="r-n">+169</td><td class="r-n">−0</td></tr><tr><td><code>selfwise-backend/worker/src/friends/shared.ts</code></td><td>new</td><td class="r-n">+156</td><td class="r-n">−0</td></tr><tr><td><code>selfwise-backend/packages/sync-client/test/shared.spec.ts</code></td><td>new</td><td class="r-n">+137</td><td class="r-n">−0</td></tr><tr><td><code>selfwise/selfwise-app/src/app/shared/[id].tsx</code></td><td>new</td><td class="r-n">+136</td><td class="r-n">−0</td></tr><tr><td><code>selfwise-backend/packages/sync-client/src/apply.ts</code></td><td>changed</td><td class="r-n">+99</td><td class="r-n">−35</td></tr><tr><td><code>selfwise/selfwise-app/src/features/account/components/FriendsCard.tsx</code></td><td>new</td><td class="r-n">+116</td><td class="r-n">−0</td></tr><tr><td><code>selfwise/selfwise-app/src/features/friends/components/ShareCard.tsx</code></td><td>new</td><td class="r-n">+106</td><td class="r-n">−0</td></tr><tr><td><code>selfwise/selfwise-app/src/features/friends/repository.test.ts</code></td><td>new</td><td class="r-n">+70</td><td class="r-n">−0</td></tr><tr><td><code>selfwise/selfwise-app/src/features/friends/model.ts</code></td><td>new</td><td class="r-n">+64</td><td class="r-n">−0</td></tr><tr><td><code>selfwise-backend/packages/sync-client/src/engine.ts</code></td><td>changed</td><td class="r-n">+55</td><td class="r-n">−8</td></tr><tr><td><code>selfwise/selfwise-app/src/features/friends/repository.ts</code></td><td>new</td><td class="r-n">+61</td><td class="r-n">−0</td></tr></tbody></table></div><p class="r-muted">The 15 largest of 55 files; build output and packages are left out.</p>
 <p class="r-key">Public pages: the names of the hidden tests, why each failed, the code the agents wrote, the transcripts and the task&#x27;s text are left out.</p>
-</div></div>
+</div></div></div>
 <div class="r-tipbox" id="tip" hidden></div>
 <script>
 (function () {

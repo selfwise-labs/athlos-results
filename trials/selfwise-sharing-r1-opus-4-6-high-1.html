@@ -48,6 +48,25 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--soft); pad
 .r-page { max-width: 1240px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
 .r-body { padding: 18px 16px 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .r-body > * { margin: 0; }
+/* The side navigation of every page: a column at the left where the window holds it beside a whole page (a page
+   up to 1240 px wide, whose widest table needs 1176 px), else a row above the content, so that the navigation
+   never narrows a table. The method page takes the rules from here to the next marker. */
+.r-shell { display: grid; grid-template-columns: minmax(0, 1240px); gap: 10px; justify-content: center; align-items: start; }
+.r-shell > * { min-width: 0; }
+.r-shell > .r-page { margin: 0; }
+.r-nav { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.92rem; }
+.r-navname { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 0 6px 0 0; }
+.r-navitem { display: block; padding: 5px 10px; border: 1px solid transparent; border-radius: 6px; color: var(--ink); text-decoration: none; }
+.r-navitem:hover { background: var(--soft, rgba(127, 127, 127, 0.12)); }
+.r-navitem.r-navon { background: var(--surface); border-color: var(--line); box-shadow: inset 3px 0 0 var(--accent); font-weight: 600; }
+.r-navitem:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (min-width: 1360px) {
+  .r-shell { grid-template-columns: 104px minmax(0, 1240px); gap: 12px; }
+  .r-nav { position: sticky; top: 20px; flex-direction: column; align-items: stretch; gap: 2px; }
+  .r-navname { padding: 0 10px 6px; }
+  .r-navitem { padding: 6px 10px; }
+}
+/* end of the side navigation */
 .r-crumb { font-size: 0.86rem; color: var(--muted); }
 .r-crumb a { color: var(--muted); }
 h1.r-h { font-size: 1.4rem; font-weight: 600; line-height: 1.25; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; text-wrap: balance; }
@@ -224,6 +243,22 @@ th[aria-sort="descending"] .r-sortbtn::after { content: "\2193"; opacity: 1; col
 details.r-more { font-size: 0.9rem; }
 details.r-more summary { cursor: pointer; color: var(--muted); }
 details.r-more > * + * { margin-top: 8px; }
+/* The Reasoning pages: a criterion's cell is a figure over a small line, and both may wrap. */
+.r-plan th, .r-plan td { vertical-align: top; }
+.r-plan thead th { white-space: normal; vertical-align: bottom; }
+.r-plan td.r-crit { white-space: normal; min-width: 7.5em; max-width: 12em; font-variant-numeric: tabular-nums; }
+.r-plan td.r-crit b { font-weight: 600; }
+.r-plan td.r-attn { white-space: normal; min-width: 7em; max-width: 10em; }
+.r-subcrit { table-layout: fixed; max-width: 980px; }
+.r-subcrit th, .r-subcrit td { white-space: normal; }
+.r-subcrit thead th:first-child { width: 46%; }
+.r-subcrit th[scope="row"] { font-weight: 400; }
+.r-match td.r-wrap { min-width: 10em; }
+.r-match td.r-wrap { max-width: 34em; }
+.r-match td, .r-subcrit td, .r-subcrit th { vertical-align: top; }
+.r-boxes li .r-pill { font-size: 0.74rem; padding: 0 7px; }
+.r-who { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+.r-say { font-family: var(--mono); font-size: 0.78rem; line-height: 1.5; background: var(--soft); border-radius: 8px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 110ch; }
 .r-tipbox { position: fixed; z-index: 20; max-width: 280px; background: var(--ink); color: var(--bg); font-size: 0.8rem; padding: 6px 9px; border-radius: 6px; pointer-events: none; }
 
 @media (max-width: 700px) {
@@ -247,6 +282,7 @@ details.r-more > * + * { margin-top: 8px; }
   .r-cards .r-meter { justify-items: start; max-width: 140px; }
 }
 </style>
+<div class="r-shell"><nav class="r-nav" aria-label="Groups of assessments"><span class="r-navname">Athlos</span><a class="r-navitem r-navon" href="../index.html" aria-current="true">Execution</a><a class="r-navitem" href="../reasoning.html">Reasoning</a></nav>
 <div class="r-page"><div class="r-body">
 <div class="r-crumb"><a href="../index.html">Athlos</a> / <a href="../tasks/selfwise-sharing.html">selfwise-sharing</a> / <b>Opus 4.6, effort high, method none, attempt 1</b></div>
 <h1 class="r-h"><span class="r-pill r-fail"><span aria-hidden="true">✕</span> Failed</span> <span>Score 12.7%</span> <span class="r-hh r-muted">1 of 43 hidden tests</span></h1>
@@ -277,7 +313,7 @@ details.r-more > * + * { margin-top: 8px; }
 <h2>Summary <span class="r-tag">written by a model from the log · never part of the score</span></h2><div class="r-summary"><p><b>Approach.</b> It read the three <code>CLAUDE.md</code> files and repo listings first (steps 2 to 5), then started three parallel Explore forks for the backend, app and MCP repos at minutes 0.3, 0.5 and 0.6 (steps 6, 11, 17) while continuing its own reading of schemas, routes, sync-client and app screens (steps 8 to 52). It collected the forks' summaries (steps 53, 55, 56, 58, 59), created an 11-item task list (steps 62 to 72), and worked in the order backend migration <code>0006_friends_and_shares.sql</code>, <code>friends/routes.ts</code>, <code>shares/routes.ts</code>, backend tests, then sync-client types/api/engine, then app schema, <code>DbProvider</code>, <code>FriendsCard</code>, <code>ShareCard</code>, Journal components (steps 106 to 245). A fourth fork built the shared entry detail screen at minute 21.8 (step 218), whose output it read back and approved (steps 241, 256).</p><p><b>What it tried and gave up.</b> It hit a duplicate <code>newId</code> in <code>shares/routes.ts</code> and removed it (steps 119 to 121), then found <code>GET /:app/incoming</code> being matched by <code>:app/:entryId</code> and rewrote the file with specific routes first (steps 122 to 125). It edited <code>health.spec.ts</code> to expect the new tables (steps 127 to 128), fixed many possibly-undefined <code>[0]</code> accesses in its test files with a <code>sed</code> pass (steps 131 to 143), and retyped a spread of parsed JSON in <code>shares/routes.ts</code> to satisfy <code>tsc</code> (steps 145 to 147). It ran <code>cat</code> on a nonexistent <code>vitest.config.ts</code> before finding <code>vitest.config.mts</code> (steps 101 to 102), failed <code>npm pack</code> for want of a <code>.packs</code> directory and created it (steps 164 to 165), invented a <code>formatTimeRange</code> helper and replaced it with <code>formatTime</code> (steps 227 to 229), and tried a <code>(tabs)/account.tsx</code> path before locating <code>app/account.tsx</code> (steps 193 to 194). It later added <code>addedBy</code> to <code>DayPlan.tsx</code> drafts and to expectations in <code>repository.test.ts</code> to clear a type error and a test failure (steps 248 to 249, 252 to 254).</p><p><b>What it checked itself.</b> Backend: <code>npm test -w worker</code> showed 8 files, 91 tests passing and <code>npm run typecheck -w worker</code> clean at its last runs (steps 143, 147); sync-client showed 102 tests passing and its typecheck clean (step 162, 247); app: <code>npx tsc --noEmit</code> was silent and <code>npx jest --no-cache</code> showed 43 suites and 625 tests passing at its last runs (steps 250, 255); MCP: <code>npm test</code> showed 214 tests passing (step 259). It never ran <code>selfwise-lint</code> (<code>expo lint</code>) in the app repo, the check that failed.</p><p><b>Why it scored as it did.</b> The one failing existing check, <code>selfwise-lint</code>, reports <code>react-hooks/purity</code> at <code>src/app/entry/[id].tsx:64</code> for calling <code>Date.now()</code> during render in the <code>notEnded</code> computation it added (step 213), plus an unused <code>SharedItem</code> import in <code>src/features/sharing/repository.ts</code> (step 173). Almost every failed hidden test stopped at the same point: the harness finds no control named <code>Add</code> on the Friends screen, which shows <code>Add friend</code>, so the friend-adding step never completes and nothing after it (requests, receiving, share cards, revocation, update) can run; that likely accounts for the Friends, Receiving, Sharing, Who sees and Update failures alike (step 202). Two failures are wording rather than flow: the empty Friends list does not carry the expected text about having no friends yet, and the Share card's no-friends message is not the expected text pointing at the Account screen (steps 202, 210). The single passing Sharing test is one that does not need a friend to have been added first.</p></div><p class="r-muted">Step numbers are those of the trial’s log, which is not public.</p>
 <h2>What it wrote</h2><div class="r-scroll"><table class="r-table" style="width:auto"><thead><tr><th>File</th><th></th><th class="r-n">Added</th><th class="r-n">Removed</th></tr></thead><tbody><tr><td><code>selfwise-backend/worker/src/shares/routes.ts</code></td><td>new</td><td class="r-n">+345</td><td class="r-n">−0</td></tr><tr><td><code>selfwise-backend/worker/test/shares.spec.ts</code></td><td>new</td><td class="r-n">+240</td><td class="r-n">−0</td></tr><tr><td><code>selfwise/selfwise-app/src/app/shared-entry/[id].tsx</code></td><td>new</td><td class="r-n">+158</td><td class="r-n">−0</td></tr><tr><td><code>selfwise-backend/package-lock.json</code></td><td>changed</td><td class="r-n">+28</td><td class="r-n">−128</td></tr><tr><td><code>selfwise-backend/worker/src/friends/routes.ts</code></td><td>new</td><td class="r-n">+146</td><td class="r-n">−0</td></tr><tr><td><code>selfwise-backend/worker/test/friends.spec.ts</code></td><td>new</td><td class="r-n">+139</td><td class="r-n">−0</td></tr><tr><td><code>selfwise/selfwise-app/src/features/account/components/FriendsCard.tsx</code></td><td>new</td><td class="r-n">+123</td><td class="r-n">−0</td></tr><tr><td><code>selfwise/selfwise-app/src/features/sharing/components/ShareCard.tsx</code></td><td>new</td><td class="r-n">+105</td><td class="r-n">−0</td></tr><tr><td><code>selfwise/selfwise-app/package-lock.json</code></td><td>changed</td><td class="r-n">+5</td><td class="r-n">−94</td></tr><tr><td><code>selfwise/selfwise-app/src/features/sharing/repository.ts</code></td><td>new</td><td class="r-n">+95</td><td class="r-n">−0</td></tr><tr><td><code>selfwise/selfwise-app/src/features/sharing/components/IncomingShareBanner.tsx</code></td><td>new</td><td class="r-n">+55</td><td class="r-n">−0</td></tr><tr><td><code>selfwise/selfwise-app/src/db/DbProvider.tsx</code></td><td>changed</td><td class="r-n">+38</td><td class="r-n">−7</td></tr><tr><td><code>selfwise/selfwise-app/src/features/sharing/components/SharedEntriesList.tsx</code></td><td>new</td><td class="r-n">+44</td><td class="r-n">−0</td></tr><tr><td><code>selfwise/selfwise-app/src/app/account.tsx</code></td><td>changed</td><td class="r-n">+32</td><td class="r-n">−4</td></tr><tr><td><code>selfwise-backend/worker/migrations/0006_friends_and_shares.sql</code></td><td>new</td><td class="r-n">+35</td><td class="r-n">−0</td></tr></tbody></table></div><p class="r-muted">The 15 largest of 37 files; build output and packages are left out.</p>
 <p class="r-key">Public pages: the names of the hidden tests, why each failed, the code the agents wrote, the transcripts and the task&#x27;s text are left out.</p>
-</div></div>
+</div></div></div>
 <div class="r-tipbox" id="tip" hidden></div>
 <script>
 (function () {

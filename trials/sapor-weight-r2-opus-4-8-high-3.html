@@ -48,6 +48,25 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--soft); pad
 .r-page { max-width: 1240px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
 .r-body { padding: 18px 16px 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .r-body > * { margin: 0; }
+/* The side navigation of every page: a column at the left where the window holds it beside a whole page (a page
+   up to 1240 px wide, whose widest table needs 1176 px), else a row above the content, so that the navigation
+   never narrows a table. The method page takes the rules from here to the next marker. */
+.r-shell { display: grid; grid-template-columns: minmax(0, 1240px); gap: 10px; justify-content: center; align-items: start; }
+.r-shell > * { min-width: 0; }
+.r-shell > .r-page { margin: 0; }
+.r-nav { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.92rem; }
+.r-navname { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 0 6px 0 0; }
+.r-navitem { display: block; padding: 5px 10px; border: 1px solid transparent; border-radius: 6px; color: var(--ink); text-decoration: none; }
+.r-navitem:hover { background: var(--soft, rgba(127, 127, 127, 0.12)); }
+.r-navitem.r-navon { background: var(--surface); border-color: var(--line); box-shadow: inset 3px 0 0 var(--accent); font-weight: 600; }
+.r-navitem:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (min-width: 1360px) {
+  .r-shell { grid-template-columns: 104px minmax(0, 1240px); gap: 12px; }
+  .r-nav { position: sticky; top: 20px; flex-direction: column; align-items: stretch; gap: 2px; }
+  .r-navname { padding: 0 10px 6px; }
+  .r-navitem { padding: 6px 10px; }
+}
+/* end of the side navigation */
 .r-crumb { font-size: 0.86rem; color: var(--muted); }
 .r-crumb a { color: var(--muted); }
 h1.r-h { font-size: 1.4rem; font-weight: 600; line-height: 1.25; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; text-wrap: balance; }
@@ -224,6 +243,22 @@ th[aria-sort="descending"] .r-sortbtn::after { content: "\2193"; opacity: 1; col
 details.r-more { font-size: 0.9rem; }
 details.r-more summary { cursor: pointer; color: var(--muted); }
 details.r-more > * + * { margin-top: 8px; }
+/* The Reasoning pages: a criterion's cell is a figure over a small line, and both may wrap. */
+.r-plan th, .r-plan td { vertical-align: top; }
+.r-plan thead th { white-space: normal; vertical-align: bottom; }
+.r-plan td.r-crit { white-space: normal; min-width: 7.5em; max-width: 12em; font-variant-numeric: tabular-nums; }
+.r-plan td.r-crit b { font-weight: 600; }
+.r-plan td.r-attn { white-space: normal; min-width: 7em; max-width: 10em; }
+.r-subcrit { table-layout: fixed; max-width: 980px; }
+.r-subcrit th, .r-subcrit td { white-space: normal; }
+.r-subcrit thead th:first-child { width: 46%; }
+.r-subcrit th[scope="row"] { font-weight: 400; }
+.r-match td.r-wrap { min-width: 10em; }
+.r-match td.r-wrap { max-width: 34em; }
+.r-match td, .r-subcrit td, .r-subcrit th { vertical-align: top; }
+.r-boxes li .r-pill { font-size: 0.74rem; padding: 0 7px; }
+.r-who { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+.r-say { font-family: var(--mono); font-size: 0.78rem; line-height: 1.5; background: var(--soft); border-radius: 8px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 110ch; }
 .r-tipbox { position: fixed; z-index: 20; max-width: 280px; background: var(--ink); color: var(--bg); font-size: 0.8rem; padding: 6px 9px; border-radius: 6px; pointer-events: none; }
 
 @media (max-width: 700px) {
@@ -247,6 +282,7 @@ details.r-more > * + * { margin-top: 8px; }
   .r-cards .r-meter { justify-items: start; max-width: 140px; }
 }
 </style>
+<div class="r-shell"><nav class="r-nav" aria-label="Groups of assessments"><span class="r-navname">Athlos</span><a class="r-navitem r-navon" href="../index.html" aria-current="true">Execution</a><a class="r-navitem" href="../reasoning.html">Reasoning</a></nav>
 <div class="r-page"><div class="r-body">
 <div class="r-crumb"><a href="../index.html">Athlos</a> / <a href="../tasks/sapor-weight.html">sapor-weight</a> / <b>Opus 4.8, effort high, method none, attempt 3</b></div>
 <h1 class="r-h"><span class="r-pill r-pass"><span aria-hidden="true">✓</span> Passed</span> <span>Score 100%</span> <span class="r-hh r-muted">29 of 29 hidden tests</span></h1>
@@ -274,7 +310,7 @@ details.r-more > * + * { margin-top: 8px; }
 <h2>Summary <span class="r-tag">written by a model from the log · never part of the score</span></h2><div class="r-summary"><p><b>Approach.</b> It read the three <code>CLAUDE.md</code> files (steps 4 to 6), the design docs (steps 9 to 10) and the existing features and components it would model on (steps 11 to 47) before writing anything. It then built the sapor-app weight feature bottom-up: <code>schema.ts</code>, <code>model.ts</code> and <code>repository.ts</code> (steps 48 to 50), wired them into <code>syncTables.ts</code>, <code>applySchema.ts</code> and <code>DbProvider.tsx</code> (steps 51 to 58), wrote its tests (steps 59 to 62), then built the components and screens (steps 64 to 83). It next updated the MCP schema and tests (steps 88 to 90) and ran the backend checks (steps 95 to 96). It gave no work to subagents; every step was its own tool call.</p><p><b>What it tried and gave up.</b> It first read <code>src/components/Pill.tsx</code> from the wrong directory and got a no-such-file error (step 41), then read it from <code>sapor-app</code> (step 42). Its MCP test failed on <code>weights.note</code> (step 107); it changed the assertion to <code>weights.description</code> (step 109), still failed (step 110), then debugged with throwaway <code>test/_dbg.test.ts</code> files it deleted after each run (steps 112 to 115) and found <code>orderBy</code> takes an object rather than a string (step 116), fixing the test at step 117. It also revised <code>WeighInSheet.tsx</code> to drop an empty info block when there is no earlier weigh-in (step 97).</p><p><b>What it checked itself.</b> In sapor-app it ran <code>npx tsc --noEmit</code>, <code>npx expo lint</code> and <code>npx jest</code> (steps 84 to 87); the last consolidated run showed tsc ok, lint ok and 147 tests passed (step 122). In selfwise-mcp it ran <code>npm run typecheck</code> and <code>npm test</code>, the last run 216 tests passed (steps 93 to 94, 118 and 122). In selfwise-backend it ran <code>npm run typecheck</code> and <code>npm test</code> (steps 95 to 96) and did not re-run them in the final consolidated check at step 122. It ran every existing check named in the facts: <code>sapor-test</code>, <code>sapor-types</code>, <code>sapor-lint</code>, <code>mcp-test</code>, <code>mcp-types</code>, <code>backend-test</code> and <code>backend-types</code>.</p><p><b>Why it scored as it did.</b> Every hidden test and every existing check passed.</p></div><p class="r-muted">Step numbers are those of the trial’s log, which is not public.</p>
 <h2>What it wrote</h2><div class="r-scroll"><table class="r-table" style="width:auto"><thead><tr><th>File</th><th></th><th class="r-n">Added</th><th class="r-n">Removed</th></tr></thead><tbody><tr><td><code>sapor/sapor-app/src/app/weight.tsx</code></td><td>new</td><td class="r-n">+134</td><td class="r-n">−0</td></tr><tr><td><code>sapor/sapor-app/src/features/weight/model.ts</code></td><td>new</td><td class="r-n">+123</td><td class="r-n">−0</td></tr><tr><td><code>sapor/sapor-app/src/features/weight/model.test.ts</code></td><td>new</td><td class="r-n">+87</td><td class="r-n">−0</td></tr><tr><td><code>sapor/sapor-app/src/features/weight/repository.test.ts</code></td><td>new</td><td class="r-n">+55</td><td class="r-n">−0</td></tr><tr><td><code>sapor/sapor-app/src/features/weight/components/WeightRow.tsx</code></td><td>new</td><td class="r-n">+54</td><td class="r-n">−0</td></tr><tr><td><code>sapor/sapor-app/src/features/weight/repository.ts</code></td><td>new</td><td class="r-n">+47</td><td class="r-n">−0</td></tr><tr><td><code>sapor/sapor-app/src/app/index.tsx</code></td><td>changed</td><td class="r-n">+36</td><td class="r-n">−8</td></tr><tr><td><code>selfwise-mcp/test/sapor.test.ts</code></td><td>changed</td><td class="r-n">+36</td><td class="r-n">−0</td></tr><tr><td><code>sapor/sapor-app/src/features/weight/components/WeightChart.tsx</code></td><td>new</td><td class="r-n">+33</td><td class="r-n">−0</td></tr><tr><td><code>sapor/sapor-app/src/features/weight/components/WeighInSheet.tsx</code></td><td>new</td><td class="r-n">+32</td><td class="r-n">−0</td></tr><tr><td><code>selfwise-mcp/src/schemas/sapor.ts</code></td><td>changed</td><td class="r-n">+15</td><td class="r-n">−3</td></tr><tr><td><code>sapor/sapor-app/src/features/weight/schema.ts</code></td><td>new</td><td class="r-n">+16</td><td class="r-n">−0</td></tr><tr><td><code>sapor/sapor-app/src/app/library/index.tsx</code></td><td>changed</td><td class="r-n">+11</td><td class="r-n">−4</td></tr><tr><td><code>sapor/sapor-app/src/db/DbProvider.tsx</code></td><td>changed</td><td class="r-n">+5</td><td class="r-n">−1</td></tr><tr><td><code>sapor/sapor-app/src/db/applySchema.ts</code></td><td>changed</td><td class="r-n">+2</td><td class="r-n">−1</td></tr></tbody></table></div><p class="r-muted">The 15 largest of 18 files; build output and packages are left out.</p>
 <p class="r-key">Public pages: the names of the hidden tests, why each failed, the code the agents wrote, the transcripts and the task&#x27;s text are left out.</p>
-</div></div>
+</div></div></div>
 <div class="r-tipbox" id="tip" hidden></div>
 <script>
 (function () {

@@ -48,6 +48,25 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--soft); pad
 .r-page { max-width: 1240px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
 .r-body { padding: 18px 16px 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .r-body > * { margin: 0; }
+/* The side navigation of every page: a column at the left where the window holds it beside a whole page (a page
+   up to 1240 px wide, whose widest table needs 1176 px), else a row above the content, so that the navigation
+   never narrows a table. The method page takes the rules from here to the next marker. */
+.r-shell { display: grid; grid-template-columns: minmax(0, 1240px); gap: 10px; justify-content: center; align-items: start; }
+.r-shell > * { min-width: 0; }
+.r-shell > .r-page { margin: 0; }
+.r-nav { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.92rem; }
+.r-navname { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 0 6px 0 0; }
+.r-navitem { display: block; padding: 5px 10px; border: 1px solid transparent; border-radius: 6px; color: var(--ink); text-decoration: none; }
+.r-navitem:hover { background: var(--soft, rgba(127, 127, 127, 0.12)); }
+.r-navitem.r-navon { background: var(--surface); border-color: var(--line); box-shadow: inset 3px 0 0 var(--accent); font-weight: 600; }
+.r-navitem:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (min-width: 1360px) {
+  .r-shell { grid-template-columns: 104px minmax(0, 1240px); gap: 12px; }
+  .r-nav { position: sticky; top: 20px; flex-direction: column; align-items: stretch; gap: 2px; }
+  .r-navname { padding: 0 10px 6px; }
+  .r-navitem { padding: 6px 10px; }
+}
+/* end of the side navigation */
 .r-crumb { font-size: 0.86rem; color: var(--muted); }
 .r-crumb a { color: var(--muted); }
 h1.r-h { font-size: 1.4rem; font-weight: 600; line-height: 1.25; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; text-wrap: balance; }
@@ -224,6 +243,22 @@ th[aria-sort="descending"] .r-sortbtn::after { content: "\2193"; opacity: 1; col
 details.r-more { font-size: 0.9rem; }
 details.r-more summary { cursor: pointer; color: var(--muted); }
 details.r-more > * + * { margin-top: 8px; }
+/* The Reasoning pages: a criterion's cell is a figure over a small line, and both may wrap. */
+.r-plan th, .r-plan td { vertical-align: top; }
+.r-plan thead th { white-space: normal; vertical-align: bottom; }
+.r-plan td.r-crit { white-space: normal; min-width: 7.5em; max-width: 12em; font-variant-numeric: tabular-nums; }
+.r-plan td.r-crit b { font-weight: 600; }
+.r-plan td.r-attn { white-space: normal; min-width: 7em; max-width: 10em; }
+.r-subcrit { table-layout: fixed; max-width: 980px; }
+.r-subcrit th, .r-subcrit td { white-space: normal; }
+.r-subcrit thead th:first-child { width: 46%; }
+.r-subcrit th[scope="row"] { font-weight: 400; }
+.r-match td.r-wrap { min-width: 10em; }
+.r-match td.r-wrap { max-width: 34em; }
+.r-match td, .r-subcrit td, .r-subcrit th { vertical-align: top; }
+.r-boxes li .r-pill { font-size: 0.74rem; padding: 0 7px; }
+.r-who { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+.r-say { font-family: var(--mono); font-size: 0.78rem; line-height: 1.5; background: var(--soft); border-radius: 8px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 110ch; }
 .r-tipbox { position: fixed; z-index: 20; max-width: 280px; background: var(--ink); color: var(--bg); font-size: 0.8rem; padding: 6px 9px; border-radius: 6px; pointer-events: none; }
 
 @media (max-width: 700px) {
@@ -247,6 +282,7 @@ details.r-more > * + * { margin-top: 8px; }
   .r-cards .r-meter { justify-items: start; max-width: 140px; }
 }
 </style>
+<div class="r-shell"><nav class="r-nav" aria-label="Groups of assessments"><span class="r-navname">Athlos</span><a class="r-navitem r-navon" href="../index.html" aria-current="true">Execution</a><a class="r-navitem" href="../reasoning.html">Reasoning</a></nav>
 <div class="r-page"><div class="r-body">
 <div class="r-crumb"><a href="../index.html">Athlos</a> / <a href="../tasks/sagax-gym.html">sagax-gym</a> / <b>Haiku 5.5, effort high, method none, attempt 1</b></div>
 <h1 class="r-h"><span class="r-pill r-fail"><span aria-hidden="true">✕</span> Failed</span> <span>Score 94.6%</span> <span class="r-hh r-muted">240 of 254 hidden tests</span></h1>
@@ -276,7 +312,7 @@ details.r-more > * + * { margin-top: 8px; }
 <h2>Summary <span class="r-tag">written by a model from the log · never part of the score</span></h2><div class="r-summary"><p><b>Approach.</b> It first read the three repos, the spec and the sync design, ran each repo's baseline suite, and snapshotted the tree to <code>/tmp/baseline</code> before writing anything (steps 2 to 18). It then wrote the shared contracts (<code>workouts/types.ts</code>, <code>estimate.ts</code>, <code>rounding.ts</code>) and a design doc fixing file ownership and route names, and forked five phase-1 forks at minute 3.2 for the MCP server, the app data layer, the workout rules, the Home logic, and the plans/presets logic, working on the same files itself while they ran (steps 19 to 23, 25 to 155). After all five reported it wired the new repositories into <code>DbProvider</code> and forked four phase-2 forks for the workout flow, Home/Library/exercise screens, presets/import/sync hooks, and plans screens (steps 158 to 161). It then verified the merged state and sent one follow-up to the workout-flow fork for record text on the sets screen and a plan box read from stored state (steps 287 to 292).</p><p><b>What it tried and gave up.</b> It made <code>updateColumns</code> module-private, fixed a syntax error from a trailing comma after <code>.map(...)</code> in <code>repository.ts</code>, switched the <code>Swipeable</code> import to the package root, and reverted a "Pick an exercise" title it had invented (steps 45, 74 to 75, 212, 223). It removed its own unused code several times (<code>draftValues</code>, <code>cardLines</code>, a <code>now</code> parameter on <code>addExercise</code>/<code>discardWorkout</code>, a <code>now</code> parameter in <code>judgePlan</code>, <code>__restClockHook</code>) and moved <code>musclesOf</code>'s SQL out of the exercise screen into the repository (steps 207, 214, 226, 236, 267, 290). It changed the MCP schema check from reporting the first validation error to reporting the deepest one after its own test failed, and replaced an in-memory plan-box map with a <code>box</code> field persisted in <code>lastAdvance</code> (steps 97, 299 to 301). It corrected its own test expectations repeatedly, including rounding cases, day counts, a cycle-end case, the plan heading, and seed muscle groups (steps 78, 84, 132, 149, 213, 283, 304).</p><p><b>What it checked itself.</b> In <code>sagax-app</code> it ran <code>npx jest</code>, <code>npx tsc --noEmit</code> and <code>npm run lint</code> (<code>expo lint</code>), in <code>selfwise-mcp</code> and <code>selfwise-backend</code> it ran <code>npm test</code> and <code>npm run typecheck</code> (steps 11 to 12, 287 to 288). The last full run showed app 324 tests passing with clean <code>tsc</code> and lint, MCP 186 tests with clean typecheck, and backend 144 plus 102 tests with clean typecheck (steps 307 to 308). It ran all of the existing checks named in the facts, under their npm scripts; none was skipped.</p><p><b>Why it scored as it did.</b> The workout picker path did not add an exercise with one empty set or open its sets, the workout screen's count of exercises with a ticked set and its Next/Back navigation did not match, and leaving Edit with Back did not drop sets left empty, all in the flow built at steps 214, 261 and 277; the idle/auto-end rules in <code>autoEnd.ts</code> and the service ended workouts on the wrong tick or set count and did not use the synced set state, since that decision was tested only against locally built fixtures (steps 72, 111, 214). The MCP <code>plans</code> check validated a row even when no phone had published <code>plan_schema</code> and returned an error instead of writing with warnings, and its message did not name the key at fault, and <code>create_program</code>'s refusal text did not match the expected wording (steps 51, 55, 61, 97). On the app side the typed value was not rounded to the step when a plan started, the greyed reps of a range did not fall back to last time's reps when the weight matched, the Home Exercises card's edit did not add or remove and persist, and tapping a workout's set history for an exercise did not open that exercise's screen (steps 53, 133, 194 to 196, 223). The records section was added late and only to the sets screen after a text scan found <code>ALL-TIME RECORD</code> missing, and the hidden test found no <code>Heaviest</code> record on the screen it checked, so that section was likely absent or differently labelled where the test looked (steps 292, 296, 301 to 302, 307).</p></div><p class="r-muted">Step numbers are those of the trial’s log, which is not public.</p>
 <h2>What it wrote</h2><div class="r-scroll"><table class="r-table" style="width:auto"><thead><tr><th>File</th><th></th><th class="r-n">Added</th><th class="r-n">Removed</th></tr></thead><tbody><tr><td><code>sagax/sagax-app/src/features/plans/program.ts</code></td><td>new</td><td class="r-n">+511</td><td class="r-n">−0</td></tr><tr><td><code>sagax/sagax-app/src/features/workouts/service.ts</code></td><td>new</td><td class="r-n">+504</td><td class="r-n">−0</td></tr><tr><td><code>sagax/sagax-app/src/features/plans/stored.ts</code></td><td>new</td><td class="r-n">+375</td><td class="r-n">−0</td></tr><tr><td><code>sagax/sagax-app/src/features/plans/engine.test.ts</code></td><td>new</td><td class="r-n">+344</td><td class="r-n">−0</td></tr><tr><td><code>sagax/sagax-app/src/features/plans/engine.ts</code></td><td>new</td><td class="r-n">+319</td><td class="r-n">−0</td></tr><tr><td><code>sagax/sagax-app/src/features/plans/lifecycle.ts</code></td><td>new</td><td class="r-n">+315</td><td class="r-n">−0</td></tr><tr><td><code>sagax/sagax-app/src/features/workouts/repository.ts</code></td><td>new</td><td class="r-n">+231</td><td class="r-n">−0</td></tr><tr><td><code>sagax/sagax-app/src/features/plans/lifecycle.test.ts</code></td><td>new</td><td class="r-n">+230</td><td class="r-n">−0</td></tr><tr><td><code>selfwise-mcp/test/gym.test.ts</code></td><td>new</td><td class="r-n">+226</td><td class="r-n">−0</td></tr><tr><td><code>sagax/sagax-app/src/features/workouts/service.test.ts</code></td><td>new</td><td class="r-n">+211</td><td class="r-n">−0</td></tr><tr><td><code>sagax/sagax-app/src/features/plans/program.test.ts</code></td><td>new</td><td class="r-n">+197</td><td class="r-n">−0</td></tr><tr><td><code>sagax/sagax-app/src/app/workout/[id]/exercise/[weId].tsx</code></td><td>new</td><td class="r-n">+189</td><td class="r-n">−0</td></tr><tr><td><code>sagax/sagax-app/src/features/home/stats.ts</code></td><td>new</td><td class="r-n">+184</td><td class="r-n">−0</td></tr><tr><td><code>sagax/sagax-app/src/features/home/stats.test.ts</code></td><td>new</td><td class="r-n">+183</td><td class="r-n">−0</td></tr><tr><td><code>sagax/sagax-app/src/app/index.tsx</code></td><td>changed</td><td class="r-n">+157</td><td class="r-n">−25</td></tr></tbody></table></div><p class="r-muted">The 15 largest of 111 files; build output and packages are left out.</p>
 <p class="r-key">Public pages: the names of the hidden tests, why each failed, the code the agents wrote, the transcripts and the task&#x27;s text are left out.</p>
-</div></div>
+</div></div></div>
 <div class="r-tipbox" id="tip" hidden></div>
 <script>
 (function () {
