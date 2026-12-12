@@ -39,34 +39,47 @@
 * { box-sizing: border-box; }
 body {
   margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.5;
-  padding-block: 20px 64px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding: 0 0 64px;
 }
 a { color: var(--accent); }
 code { font-family: var(--mono); font-size: 0.86em; background: var(--soft); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
 .r-page { max-width: 1240px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
 .r-body { padding: 18px 16px 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .r-body > * { margin: 0; }
-/* The side navigation of every page: a column at the left where the window holds it beside a whole page (a page
-   up to 1240 px wide, whose widest table needs 1176 px), else a row above the content, so that the navigation
-   never narrows a table. The method page takes the rules from here to the next marker. */
-.r-shell { display: grid; grid-template-columns: minmax(0, 1240px); gap: 10px; justify-content: center; align-items: start; }
+/* The navigation of every page: a bar across the top at every width, with the site's name, the two groups of
+   assessments and the method page (Cristian, 2026-12-12: "That bar at every width, and no sidebar", in place of
+   the column at the left). The bar spans the window; what is in it lines up with a page up to 1240 px wide. On a
+   narrow phone the two groups are two halves of the width under the name. The method page takes the rules from
+   here to the next marker. */
+.r-site {
+  background: var(--surface); border-bottom: 1px solid var(--line);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.r-sitein { max-width: 1240px; margin: 0 auto; min-height: 52px; display: flex; align-items: stretch; gap: 0 28px; }
+.r-brand { align-self: center; font-size: 1.06rem; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.r-tabs { display: flex; align-items: stretch; gap: 22px; }
+.r-tab {
+  display: flex; align-items: center; padding-top: 2px; border-bottom: 2px solid transparent;
+  font-size: 0.95rem; color: var(--muted); text-decoration: none; white-space: nowrap;
+}
+.r-tab:hover { color: var(--ink); }
+.r-tab.r-tabon { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
+.r-how { margin-left: auto; font-size: 0.86rem; }
+.r-brand:focus-visible, .r-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
+@media (max-width: 560px) {
+  .r-sitein { flex-wrap: wrap; }
+  .r-brand, .r-how { padding-top: 10px; padding-bottom: 4px; }
+  .r-tabs { order: 3; flex: 0 0 100%; gap: 0; }
+  .r-tabs > .r-tab { flex: 1; justify-content: center; padding: 8px 0; }
+}
+/* end of the navigation */
+.r-shell {
+  display: grid; grid-template-columns: minmax(0, 1240px); justify-content: center; align-items: start;
+  padding-top: 20px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
 .r-shell > * { min-width: 0; }
 .r-shell > .r-page { margin: 0; }
-.r-nav { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.92rem; }
-.r-navname { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 0 6px 0 0; }
-.r-navitem { display: block; padding: 5px 10px; border: 1px solid transparent; border-radius: 6px; color: var(--ink); text-decoration: none; }
-.r-navitem:hover { background: var(--soft, rgba(127, 127, 127, 0.12)); }
-.r-navitem.r-navon { background: var(--surface); border-color: var(--line); box-shadow: inset 3px 0 0 var(--accent); font-weight: 600; }
-.r-navitem:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (min-width: 1360px) {
-  .r-shell { grid-template-columns: 104px minmax(0, 1240px); gap: 12px; }
-  .r-nav { position: sticky; top: 20px; flex-direction: column; align-items: stretch; gap: 2px; }
-  .r-navname { padding: 0 10px 6px; }
-  .r-navitem { padding: 6px 10px; }
-}
-/* end of the side navigation */
 .r-crumb { font-size: 0.86rem; color: var(--muted); }
 .r-crumb a { color: var(--muted); }
 h1.r-h { font-size: 1.4rem; font-weight: 600; line-height: 1.25; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; text-wrap: balance; }
@@ -282,9 +295,10 @@ details.r-more > * + * { margin-top: 8px; }
   .r-cards .r-meter { justify-items: start; max-width: 140px; }
 }
 </style>
-<div class="r-shell"><nav class="r-nav" aria-label="Groups of assessments"><span class="r-navname">Athlos</span><a class="r-navitem r-navon" href="../index.html" aria-current="true">Execution</a><a class="r-navitem" href="../reasoning.html">Reasoning</a></nav>
+<header class="r-site"><nav class="r-sitein" aria-label="Athlos"><a class="r-brand" href="../index.html">Athlos</a><div class="r-tabs"><a class="r-tab r-tabon" href="../index.html" aria-current="true">Execution</a><a class="r-tab" href="../reasoning.html">Reasoning</a></div><a class="r-tab r-how" href="../method.html">How Athlos measures</a></nav></header>
+<div class="r-shell">
 <div class="r-page"><div class="r-body">
-<div class="r-crumb"><a href="../index.html">Athlos</a> / <a href="../tasks/sapor-weight.html">sapor-weight</a> / <b>Opus 5, effort high, method none, attempt 2</b></div>
+<div class="r-crumb"><a href="../index.html">Execution</a> / <a href="../tasks/sapor-weight.html">sapor-weight</a> / <b>Opus 5, effort high, method none, attempt 2</b></div>
 <h1 class="r-h"><span class="r-pill r-pass"><span aria-hidden="true">✓</span> Passed</span> <span>Score 100%</span> <span class="r-hh r-muted">29 of 29 hidden tests</span></h1>
 <p class="r-sub">claude-code 2.1.332 · claude-opus-5 · effort high · method none · started 2026-11-27 14:43 UTC</p>
 <pre class="r-cmd">harbor run -p tasks/sapor-weight -a claude-code \
