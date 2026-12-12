@@ -259,7 +259,7 @@ details.r-more > * + * { margin-top: 8px; }
 /* The Reasoning pages: a criterion's cell is a figure over a small line, and both may wrap. */
 .r-plan th, .r-plan td { vertical-align: top; }
 .r-plan thead th { white-space: normal; vertical-align: bottom; }
-.r-plan td.r-crit { white-space: normal; min-width: 7.5em; max-width: 12em; font-variant-numeric: tabular-nums; }
+.r-plan td.r-crit { white-space: normal; min-width: 6.6em; max-width: 12em; font-variant-numeric: tabular-nums; }
 .r-plan td.r-crit b { font-weight: 600; }
 .r-plan td.r-attn { white-space: normal; min-width: 7em; max-width: 10em; }
 /* The Reasoning table: a group of criteria opens into its criteria, a criterion into its data points. */
@@ -271,8 +271,8 @@ details.r-more > * + * { margin-top: 8px; }
 .r-allbtn:hover { border-color: var(--accent); color: var(--accent); }
 .r-allbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .r-allrow { margin: 6px 0 2px; }
-.r-reason th, .r-reason td { vertical-align: middle; }
-.r-reason thead th { vertical-align: bottom; }
+.r-reason th, .r-reason td { vertical-align: middle; padding-left: 6px; padding-right: 6px; }
+.r-reason thead th { vertical-align: bottom; letter-spacing: 0.01em; font-size: 0.68rem; }
 .r-reason .r-total b { font-size: 1.05rem; }
 .r-reason .r-c, .r-reason .r-p { background: var(--soft); }
 .r-reason .r-p { font-size: 0.88rem; }
@@ -471,7 +471,7 @@ details.r-more > * + * { margin-top: 8px; }
 <div class="r-scroll"><table class="r-table"><thead><tr><th>Task</th><th>Feature</th><th>Type</th><th>Statement</th><th class="r-n">Hidden tests</th><th class="r-n">Configurations</th><th class="r-n">Attempts run</th><th class="r-n">Configurations that passed<br>in every attempt</th><th class="r-n">Score, lowest to<br>highest configuration</th></tr></thead><tbody><tr data-bit="1"><th scope="row"><a class="r-link" href="tasks/sapor-weight.html">sapor-weight</a></th><td class="r-wrap r-feature">Body weight in Sapor: a morning weigh-in, its 7-day average, a Weight screen, and the weigh-ins for Claude</td><td>simple</td><td>explicit</td><td class="r-n">29</td><td class="r-n">14</td><td class="r-n">42 of 42</td><td class="r-n">11 of 14</td><td class="r-n">33.6% to 100%</td></tr><tr data-bit="2"><th scope="row"><a class="r-link" href="tasks/selfwise-sharing.html">selfwise-sharing</a></th><td class="r-wrap r-feature">Friends and sharing in Selfwise: friends by username, an entry shared with picked friends who accept it, the friend&#x27;s view of it</td><td>medium</td><td>explicit</td><td class="r-n">43</td><td class="r-n">13</td><td class="r-n">39 of 39</td><td class="r-n">5 of 13</td><td class="r-n">5.1% to 100%</td></tr><tr data-bit="4"><th scope="row"><a class="r-link" href="tasks/sagax-gym.html">sagax-gym</a></th><td class="r-wrap r-feature">The gym side of Sagax: workouts, sets, presets, records, the Home cards, gym plans and programs, and the MCP side of them</td><td>complex</td><td>explicit</td><td class="r-n">254</td><td class="r-n">12</td><td class="r-n">20 of 36</td><td class="r-n">0 of 12</td><td class="r-n">0% to 97.6%</td></tr></tbody></table></div>
 <p class="r-key"><b>Statement</b>: whether the task’s text states the rules the checks ask for. Explicit: every rule a hidden test asks for is written in the text. Implicit: a short request, and the rest has to be found in the repos.</p>
 </section>
-<p class="r-key"><a class="r-link" href="method.html">How Athlos measures</a>: the pipeline, who sees what, and the score. Made 2026-12-12 23:16. Every trial ran on one PC, in a container whose only way out is the model’s endpoint. Public pages: the names of the hidden tests, why each failed, the code the agents wrote, the transcripts and the task&#x27;s text are left out.</p>
+<p class="r-key"><a class="r-link" href="method.html">How Athlos measures</a>: the pipeline, who sees what, and the score. Made 2026-12-12 23:28. Every trial ran on one PC, in a container whose only way out is the model’s endpoint. Public pages: the names of the hidden tests, why each failed, the code the agents wrote, the transcripts and the task&#x27;s text are left out.</p>
 
 </div></div></div>
 <div class="r-tipbox" id="tip" hidden></div>
