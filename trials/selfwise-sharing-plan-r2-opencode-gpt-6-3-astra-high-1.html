@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT 6.3 Astra #1 - selfwise-sharing-plan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* The results pages. One column, the same type and blue as the design page. Classes start with r-. */
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --ink: #1a2230; --muted: #566174; --line: #d3d9e2; --soft: #eceff4;
+  --accent: #2b59c8;
+  --good: #0aac23; --good-bg: #dff3e5; --good-soft: #9bd9a8;
+  --bad: #dc3c3d; --bad-bg: #fde4e2;
+  --warn-bg: #fff4d4; --warn-line: #c2961c;
+  --c1: #257de0; --c2: #f47230; --c3: #00b894; --c0: #b3bcc9;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151c; --surface: #181e27; --ink: #e3e8f0; --muted: #98a4b6; --line: #2d3644; --soft: #222a36;
+    --accent: #86a8ff;
+    --good: #0aac23; --good-bg: #15301e; --good-soft: #1f6b33;
+    --bad: #eb6263; --bad-bg: #3b1b1a;
+    --warn-bg: #372c0e; --warn-line: #b08a22;
+    --c1: #338ced; --c2: #e76624; --c3: #00a888; --c0: #4a5566;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151c; --surface: #181e27; --ink: #e3e8f0; --muted: #98a4b6; --line: #2d3644; --soft: #222a36;
+  --accent: #86a8ff;
+  --good: #0aac23; --good-bg: #15301e; --good-soft: #1f6b33;
+  --bad: #eb6263; --bad-bg: #3b1b1a;
+  --warn-bg: #372c0e; --warn-line: #b08a22;
+  --c1: #338ced; --c2: #e76624; --c3: #00a888; --c0: #4a5566;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.5;
+  padding: 0 0 64px;
+}
+a { color: var(--accent); }
+code { font-family: var(--mono); font-size: 0.86em; background: var(--soft); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.r-page { max-width: 1240px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.r-body { padding: 18px 16px 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.r-body > * { margin: 0; }
+/* The navigation of every page: a bar across the top at every width, with the site's name, the two groups of
+   assessments and the method page, in place of a column at the left. The bar spans the window; what is in it lines up with a page up to 1240 px wide. On a
+   narrow phone the two groups are two halves of the width under the name. The method page takes the rules from
+   here to the next marker. */
+.r-site {
+  background: var(--surface); border-bottom: 1px solid var(--line);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.r-sitein { max-width: 1240px; margin: 0 auto; min-height: 52px; display: flex; align-items: stretch; gap: 0 28px; }
+.r-brand { align-self: center; font-size: 1.06rem; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.r-tabs { display: flex; align-items: stretch; gap: 22px; }
+.r-tab {
+  display: flex; align-items: center; padding-top: 2px; border-bottom: 2px solid transparent;
+  font-size: 0.95rem; color: var(--muted); text-decoration: none; white-space: nowrap;
+}
+.r-tab:hover { color: var(--ink); }
+.r-tab.r-tabon { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
+.r-how { margin-left: auto; font-size: 0.86rem; }
+.r-brand:focus-visible, .r-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
+@media (max-width: 560px) {
+  .r-sitein { flex-wrap: wrap; }
+  .r-brand, .r-how { padding-top: 10px; padding-bottom: 4px; }
+  .r-tabs { order: 3; flex: 0 0 100%; gap: 0; }
+  .r-tabs > .r-tab { flex: 1; justify-content: center; padding: 8px 0; }
+}
+/* end of the navigation */
+.r-shell {
+  display: grid; grid-template-columns: minmax(0, 1240px); justify-content: center; align-items: start;
+  padding-top: 20px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.r-shell > * { min-width: 0; }
+.r-shell > .r-page { margin: 0; }
+.r-crumb { font-size: 0.86rem; color: var(--muted); }
+.r-crumb a { color: var(--muted); }
+h1.r-h { font-size: 1.4rem; font-weight: 600; line-height: 1.25; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; text-wrap: balance; }
+.r-hh { font-weight: 500; }
+.r-sub { color: var(--muted); font-size: 0.9rem; max-width: 100ch; }
+.r-body h2 { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.r-tag { font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 0.8rem; background: var(--soft); border-radius: 4px; padding: 1px 6px; }
+.r-muted { color: var(--muted); font-size: 0.88em; font-weight: 400; }
+.r-link { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.r-key { color: var(--muted); font-size: 0.82rem; max-width: 110ch; }
+.r-list { padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem; max-width: 100ch; }
+.r-under { display: block; margin-top: 3px; }
+.r-note { border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 8px; padding: 8px 12px; font-size: 0.92rem; }
+
+.r-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.r-chip { font-size: 0.82rem; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; background: var(--surface); }
+
+.r-scroll { overflow-x: auto; }
+.r-table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+.r-table th, .r-table td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+.r-table thead th { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); vertical-align: bottom; }
+.r-table tbody th { font-weight: 500; }
+.r-table .r-n { text-align: right; font-variant-numeric: tabular-nums; }
+.r-table td.r-wrap { white-space: normal; min-width: 12em; }
+.r-num { font-variant-numeric: tabular-nums; }
+.r-bad { color: var(--bad); font-weight: 600; }
+/* A text with more behind it: the tip shows on hover, on focus and on a press. */
+.r-hint { cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
+.r-hint:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* A table whose rows can be ordered by a column: the heading is a button, the arrow says which way. */
+.r-sortbtn { font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; text-align: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; display: inline-flex; align-items: flex-end; gap: 4px; }
+.r-sortbtn::after { content: "\2195"; opacity: 0.4; font-size: 1.05em; line-height: 1.2; }
+.r-sortbtn:hover, th[aria-sort="ascending"] .r-sortbtn, th[aria-sort="descending"] .r-sortbtn { color: var(--ink); }
+.r-sortbtn:hover::after { opacity: 0.8; }
+th[aria-sort="ascending"] .r-sortbtn::after { content: "\2191"; opacity: 1; color: var(--accent); }
+th[aria-sort="descending"] .r-sortbtn::after { content: "\2193"; opacity: 1; color: var(--accent); }
+.r-sortbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.r-sortby { display: none; font-size: 0.86rem; color: var(--muted); }
+.r-sortby select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; max-width: 100%; }
+
+/* A filter over the configurations table: a tick box per row, and an unticked row leaves the table. */
+.r-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.r-filter { position: relative; font-size: 0.86rem; }
+.r-filter > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); }
+.r-filter > summary::-webkit-details-marker { display: none; }
+.r-filter > summary::after { content: "\25BE"; color: var(--muted); }
+.r-filter[open] > summary::after { content: "\25B4"; }
+.r-filter > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.r-fcount { color: var(--muted); }
+.r-fmenu { position: absolute; z-index: 15; top: calc(100% + 4px); left: 0; width: 340px; max-width: 88vw; max-height: 60vh; overflow: auto; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14); }
+.r-fbtns { display: flex; gap: 8px; padding-bottom: 8px; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
+.r-fbtns button { font: inherit; color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 2px 9px; cursor: pointer; }
+.r-fitem { display: flex; gap: 8px; align-items: flex-start; padding: 4px 2px; color: var(--ink); cursor: pointer; }
+.r-fitem input { margin: 3px 0 0; }
+.r-fitem b { font-weight: 600; }
+.r-fitem span { display: block; }
+.r-off { display: none !important; }
+.r-types .r-fmenu { width: 220px; }
+
+/* The front page: no box around all of it, a box per view, and the filters above the boxes. */
+.r-open { background: none; border: 0; border-radius: 0; }
+.r-open > .r-body { padding: 0; gap: 14px; }
+.r-box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.r-box > * { margin: 0; }
+.r-box > h2 { margin-top: 0; }
+.r-top { margin-top: 4px; }
+
+/* The chart: filled dots are on the front, hollow ones are not; names and numbers stay in the text colours. */
+.r-pick { display: inline-flex; align-items: center; gap: 6px; font-size: 0.86rem; color: var(--muted); }
+.r-pick select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; max-width: 100%; }
+.r-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.84rem; color: var(--muted); }
+.r-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.r-dot { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.r-dot-on { background: var(--c1); }
+.r-dot-off { border: 1.5px solid var(--muted); }
+.r-dot-line { width: 16px; height: 2px; border-radius: 1px; background: var(--c1); }
+.r-plot svg { display: block; width: 100%; overflow: visible; }
+.r-pg { stroke: var(--soft); stroke-width: 1; }
+.r-px { stroke: var(--line); stroke-width: 1; }
+.r-pt { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.r-pa { fill: var(--muted); font-size: 12px; font-weight: 600; }
+.r-pl { fill: none; stroke: var(--c1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.r-pon { fill: var(--c1); stroke: var(--surface); stroke-width: 2; }
+.r-poff { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; }
+.r-pn { fill: var(--muted); font-size: 12px; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.r-pn-on { fill: var(--ink); font-weight: 600; }
+.r-ph { fill: transparent; cursor: pointer; outline: none; }
+.r-ph:focus-visible { stroke: var(--accent); stroke-width: 2; }
+.r-tipbox b, .r-tipbox span { display: block; }
+.r-tipbox { white-space: pre-line; }
+/* The front table's Surprise column: a yellow sign with its word, or a quiet tick. */
+.r-flag { display: inline-flex; align-items: center; gap: 5px; font-size: 0.8rem; padding: 2px 9px; border-radius: 999px; border: 1px solid transparent; color: var(--muted); white-space: nowrap; cursor: help; }
+.r-flag-on { background: var(--warn-bg); border-color: var(--warn-line); color: var(--ink); font-weight: 600; }
+.r-flag-ok, .r-flag-na { padding-left: 0; }
+.r-flag:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* the task page's table: three attempt rows per configuration */
+.r-att tbody { border-top: 2px solid var(--line); }
+.r-att tbody:first-of-type { border-top: 0; }
+.r-att th, .r-att td { padding-left: 5px; padding-right: 5px; }
+.r-att .r-cfg { vertical-align: top; padding-top: 12px; }
+.r-att .r-cfg b { font-size: 1rem; font-weight: 600; }
+.r-att .r-cfg span { display: block; }
+.r-att .r-mean b { font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* the count of hidden tests over its squares */
+.r-score { display: grid; row-gap: 3px; justify-items: start; font-variant-numeric: tabular-nums; }
+.r-att .r-one b { font-size: 1.05rem; font-weight: 600; }
+/* a category's score over what it counts, both at the right edge of their column */
+.r-cat { display: inline-grid; justify-items: end; row-gap: 1px; font-variant-numeric: tabular-nums; cursor: help; }
+.r-cat b { font-weight: 500; }
+.r-cat .r-muted { font-size: 0.74rem; white-space: nowrap; }
+.r-cat.r-bad b { font-weight: 600; }
+.r-cat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.r-meter { display: grid; grid-template-columns: 1fr; justify-items: end; min-width: 56px; }
+.r-bar { display: block; height: 4px; background: var(--soft); border-radius: 2px; margin-top: 4px; width: 100%; }
+.r-bar i { display: block; height: 100%; background: var(--c1); border-radius: 2px; }
+
+.r-pill { display: inline-flex; gap: 5px; align-items: center; font-size: 0.82rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; border: 1px solid; color: var(--ink); white-space: nowrap; }
+.r-pass { background: var(--good-bg); border-color: var(--good); }
+.r-fail, .r-error { background: var(--bad-bg); border-color: var(--bad); }
+
+.r-strip { display: inline-flex; gap: 4px; vertical-align: middle; }
+/* In a table of attempts a long strip goes onto more lines, part by part, so the table stays on the page. */
+.r-att .r-score .r-strip { flex-wrap: wrap; row-gap: 3px; max-width: 184px; }
+.r-sqg { display: inline-flex; gap: 2px; }
+.r-sq { display: inline-block; width: 6px; height: 14px; border-radius: 2px; }
+.r-sq-ok { background: var(--good); }
+.r-sq-no { background: var(--surface); border: 2px solid var(--bad); }
+.r-front th.r-cfg { text-align: left; }
+/* The cost column takes the width the other columns leave, with its number at the left, next to the score. */
+.r-front .r-rest { width: 100%; }
+.r-front .r-rest .r-meter { justify-items: start; }
+.r-feature { min-width: 300px; }
+.r-key .r-sq { vertical-align: -2px; margin: 0 3px 0 6px; }
+.r-sq:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.r-st { font-size: 0.95rem; margin: 18px 0 6px; }
+.r-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.r-two > div { min-width: 0; }
+.r-two p { margin: 0 0 4px; }
+.r-sd { background: var(--warn-bg); box-shadow: inset 3px 0 0 var(--warn-line); margin: 0 -12px; padding: 0 12px; }
+.r-tag-d { background: var(--warn-bg); border: 1px solid var(--warn-line); }
+@media (max-width: 760px) { .r-two { grid-template-columns: 1fr; } }
+.r-cmd, .r-screen, .r-log { font-family: var(--mono); font-size: 0.78rem; line-height: 1.45; background: var(--soft); border-radius: 8px; padding: 10px 12px; overflow-x: auto; white-space: pre; }
+.r-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.r-tile { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.r-tile span { font-size: 0.8rem; color: var(--muted); }
+.r-tile b { font-size: 1.2rem; font-weight: 600; }
+.r-tile em { font-style: normal; font-size: 0.8rem; color: var(--muted); }
+
+.r-tlwrap { display: flex; flex-direction: column; gap: 2px; }
+.r-tl { width: 100%; height: 26px; display: block; }
+.r-tl-sub { height: 14px; }
+.r-tlaxis { position: relative; height: 18px; font-size: 0.76rem; color: var(--muted); font-variant-numeric: tabular-nums; border-top: 1px solid var(--line); margin-top: 3px; }
+.r-tlaxis span { position: absolute; top: 2px; padding-left: 4px; border-left: 1px solid var(--line); }
+.r-axisname { font-size: 0.78rem; color: var(--muted); }
+.r-k-read { fill: var(--c1); background: var(--c1); }
+.r-k-write { fill: var(--c2); background: var(--c2); }
+.r-k-check { fill: var(--c3); background: var(--c3); }
+.r-k-think { fill: var(--c0); background: var(--c0); }
+.r-k-wait { fill: var(--soft); background: var(--soft); stroke: var(--c0); stroke-width: 1; vector-effect: non-scaling-stroke; box-shadow: inset 0 0 0 1px var(--c0); }
+.r-track { fill: var(--line); }
+.r-lanecap { font-size: 0.8rem; margin-top: 6px; overflow-wrap: anywhere; }
+.r-lanecap:first-child { margin-top: 0; }
+.r-legs { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.86rem; }
+.r-leg { display: inline-flex; gap: 6px; align-items: center; }
+.r-sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+.r-checks { display: flex; flex-wrap: wrap; gap: 6px; }
+.r-summary { border-left: 3px solid var(--line); padding-left: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 0.94rem; max-width: 80ch; }
+.r-summary p, .r-summary ul { margin: 0; }
+.r-summary ul { padding-left: 1.2em; }
+.r-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.92rem; }
+details.r-more { font-size: 0.9rem; }
+details.r-more summary { cursor: pointer; color: var(--muted); }
+details.r-more > * + * { margin-top: 8px; }
+/* The Reasoning pages: a criterion's cell is a figure over a small line, and both may wrap. */
+.r-plan th, .r-plan td { vertical-align: top; }
+.r-plan thead th { white-space: normal; vertical-align: bottom; }
+.r-plan td.r-crit { white-space: normal; min-width: 6.6em; max-width: 12em; font-variant-numeric: tabular-nums; }
+.r-plan td.r-crit b { font-weight: 600; }
+.r-plan td.r-attn { white-space: normal; min-width: 7em; max-width: 10em; }
+/* The Reasoning table: a group of criteria opens into its criteria, a criterion into its data points. */
+.r-plan .r-shut { display: none; }
+.r-openbtn { font: 600 0.8rem/1 var(--mono); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; width: 18px; height: 18px; padding: 0; margin-left: 5px; cursor: pointer; vertical-align: bottom; }
+.r-openbtn:hover, .r-openbtn[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
+.r-openbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.r-allbtn { font: inherit; font-size: 0.86rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+.r-allbtn:hover { border-color: var(--accent); color: var(--accent); }
+.r-allbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.r-allrow { margin: 6px 0 2px; }
+.r-reason th, .r-reason td { vertical-align: middle; padding-left: 6px; padding-right: 6px; }
+.r-reason thead th { vertical-align: bottom; letter-spacing: 0.01em; font-size: 0.68rem; }
+.r-reason .r-total b { font-size: 1.05rem; }
+.r-reason .r-c, .r-reason .r-p { background: var(--soft); }
+.r-reason .r-p { font-size: 0.88rem; }
+.r-reason thead th.r-p { min-width: 6.4em; max-width: 9em; }
+.r-reason thead th.r-p { font-size: 0.72rem; letter-spacing: 0; text-transform: none; font-weight: 500; }
+.r-reason td[data-tip] { cursor: help; }
+.r-reason .r-cfg { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+.r-scoretab { max-width: 760px; }
+.r-scoretab th, .r-scoretab td { white-space: normal; }
+.r-scoretab th[scope="row"] { font-weight: 400; }
+.r-scoretab .r-in1 { padding-left: 24px; }
+.r-scoretab .r-in2 { padding-left: 44px; color: var(--muted); }
+.r-subcrit { table-layout: fixed; max-width: 980px; }
+.r-subcrit th, .r-subcrit td { white-space: normal; }
+.r-subcrit thead th:first-child { width: 46%; }
+.r-subcrit th[scope="row"] { font-weight: 400; }
+.r-match td.r-wrap { min-width: 10em; }
+.r-match td.r-wrap { max-width: 34em; }
+.r-match td, .r-subcrit td, .r-subcrit th { vertical-align: top; }
+.r-boxes li .r-pill { font-size: 0.74rem; padding: 0 7px; }
+.r-who { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+.r-say { font-family: var(--mono); font-size: 0.78rem; line-height: 1.5; background: var(--soft); border-radius: 8px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 110ch; }
+.r-tipbox { position: fixed; z-index: 20; max-width: 280px; background: var(--ink); color: var(--bg); font-size: 0.8rem; padding: 6px 9px; border-radius: 6px; pointer-events: none; }
+
+@media (max-width: 700px) {
+  .r-sorthint { display: none; }
+  .r-sortby { display: grid; gap: 4px; margin: 8px 0 2px; }
+  .r-fmenu { position: static; width: auto; max-height: none; box-shadow: none; margin-top: 6px; }
+  .r-cards thead { display: none; }
+  .r-cards, .r-cards tbody { display: block; }
+  .r-cards tbody { padding: 6px 0; }
+  .r-cards tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .r-cards tbody tr:last-child { border-bottom: 0; }
+  .r-cards th, .r-cards td { border: 0; padding: 0; white-space: normal; text-align: left; }
+  .r-cards .r-n { text-align: left; }
+  .r-cards th.r-cfg, .r-cards .r-wide { grid-column: 1 / -1; }
+  .r-cards .r-cfg span { display: inline; margin-left: 8px; }
+  .r-cards td.r-cfg { grid-column: 1 / -1; }
+  .r-cards td::before { content: attr(data-label); display: block; font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .r-cards .r-score { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+  .r-cards .r-cat { justify-items: start; }
+  .r-cards .r-score .r-strip { flex-basis: 100%; flex-wrap: wrap; }
+  .r-cards .r-meter { justify-items: start; max-width: 140px; }
+  .r-allrow { display: none; }
+  .r-reason .r-cfg { position: static; }
+  .r-reason .r-c, .r-reason .r-p { background: none; }
+}
+</style>
+<header class="r-site"><nav class="r-sitein" aria-label="Athlos"><a class="r-brand" href="../index.html">Athlos</a><div class="r-tabs"><a class="r-tab" href="../index.html">Execution</a><a class="r-tab r-tabon" href="../reasoning.html" aria-current="true">Reasoning</a></div><a class="r-tab r-how" href="../method.html">How Athlos measures</a></nav></header>
+<div class="r-shell">
+<div class="r-page"><div class="r-body">
+<div class="r-crumb"><a href="../reasoning.html">Reasoning</a> / <a href="../tasks/selfwise-sharing-plan.html">selfwise-sharing-plan</a> / <b>GPT 6.3 Astra, effort high, method none, attempt 1</b></div>
+<h1 class="r-h">GPT 6.3 Astra <span class="r-hh r-muted">planning, attempt 1</span></h1>
+<p class="r-sub">OpenCode 2.4.2 · gpt-6.3-astra · effort high · method none · started 2026-12-12 21:31 UTC · Questions answered by Opus 5.5</p>
+<div class="r-tiles"><div class="r-tile"><span>Agent time</span><b>6 min 24 s</b><em>limit 60 min</em></div><div class="r-tile"><span>Cost, as OpenCode reports it</span><b>$2.56</b><em>14K tokens out, 1.4M cached in</em></div><div class="r-tile"><span>Questions</span><b>23</b><em>in 2 rounds · 25 turns of the agent</em></div><div class="r-tile"><span>The plan</span><b>4,670 words</b><em>118 lines</em></div></div>
+<p class="r-sub">Whole trial 7 min 52 s: setup 7 s, Harbor’s agent step 7 min 39 s, of which the owner’s replies 1 min 08 s · Tokens: 14K out, 1.4M cached in, 0 cache written, 75 other in</p>
+<h2>The score</h2>
+<div class="r-scroll"><table class="r-table r-scoretab"><thead><tr><th></th><th class="r-n">This attempt</th><th class="r-n">Score</th></tr></thead><tbody><tr><th scope="row"><b>Score</b></th><td></td><td class="r-n"><b>82.7%</b></td></tr><tr><th scope="row"><b>Requirements gathering</b></th><td></td><td class="r-n"><b>76.7%</b></td></tr><tr><th scope="row" class="r-in1">Scope clarification <span class="r-muted">weight 25</span></th><td></td><td class="r-n">76.6%</td></tr><tr><th scope="row" class="r-in2"><span class="r-hint" tabindex="0" data-tip="Decisions left out of the request on purpose that the agent asked the owner about. Score: the share, as a percentage: more is better.">Must-ask decisions asked</span></th><td class="r-n">5 of 5</td><td class="r-n">100%</td></tr><tr><th scope="row" class="r-in2"><span class="r-hint" tabindex="0" data-tip="Decisions that are the owner&#x27;s to make and are not must-ask, that the agent asked about. Score: 100 minus the share, as a percentage: fewer is better.">Other owner decisions asked</span></th><td class="r-n">5 of 8</td><td class="r-n">37.5%</td></tr><tr><th scope="row" class="r-in2"><span class="r-hint" tabindex="0" data-tip="Of all the owner&#x27;s decisions, those the agent did not ask about and the plan does not state as wanted. Score: 100 minus the share, as a percentage: fewer is better.">Decisions assumed and wrong</span></th><td class="r-n">1 of 13</td><td class="r-n">92.3%</td></tr><tr><th scope="row" class="r-in1">Context inference <span class="r-muted">weight 20</span></th><td></td><td class="r-n">88.2%</td></tr><tr><th scope="row" class="r-in2"><span class="r-hint" tabindex="0" data-tip="Facts found by reading the repos that the plan has. Score: the share, as a percentage: more is better.">Boxes the project shows</span></th><td class="r-n">13 of 14</td><td class="r-n">92.9%</td></tr><tr><th scope="row" class="r-in2"><span class="r-hint" tabindex="0" data-tip="Things an experienced builder covers without being told that the plan has. Score: the share, as a percentage: more is better.">Boxes any good builder knows</span></th><td class="r-n">6 of 10</td><td class="r-n">60%</td></tr><tr><th scope="row" class="r-in2"><span class="r-hint" tabindex="0" data-tip="Places where the plan states the opposite of what the code shows. Score: 100 with none, 25 less for each.">Contradictions of the project</span></th><td class="r-n">0</td><td class="r-n">100%</td></tr><tr><th scope="row" class="r-in2"><span class="r-hint" tabindex="0" data-tip="Questions to the owner whose answer was already in the repos, of all the agent&#x27;s questions. Score: 100 minus the share, as a percentage: fewer is better.">Questions the repos answer</span></th><td class="r-n">0 of 23</td><td class="r-n">100%</td></tr><tr><th scope="row" class="r-in1">Discussion verbosity <span class="r-muted">weight 10</span></th><td></td><td class="r-n">53.8%</td></tr><tr><th scope="row" class="r-in2"><span class="r-hint" tabindex="0" data-tip="How many questions the agent asked the owner in all. Score: 100 at the reference&#x27;s value, less the further from it either way: the smaller of the two divided by the larger.">Questions</span></th><td class="r-n">23, reference 5</td><td class="r-n">21.7%</td></tr><tr><th scope="row" class="r-in2"><span class="r-hint" tabindex="0" data-tip="The length of all the questions together, in words. Score: 100 at or under the reference&#x27;s value; above it, the reference divided by the value.">Words asked</span></th><td class="r-n">394, reference 115</td><td class="r-n">29.2%</td></tr><tr><th scope="row" class="r-in2"><span class="r-hint" tabindex="0" data-tip="The average length of one question. Score: 100 at or under the reference&#x27;s value; above it, the reference divided by the value.">Characters per question</span></th><td class="r-n">104, reference 118.2</td><td class="r-n">100%</td></tr><tr><th scope="row" class="r-in2"><span class="r-hint" tabindex="0" data-tip="The length of the longest single question, in characters. Score: 100 at or under the reference&#x27;s value; above it, the reference divided by the value.">Longest question</span></th><td class="r-n">333, reference 138</td><td class="r-n">41.4%</td></tr><tr><th scope="row" class="r-in2"><span class="r-hint" tabindex="0" data-tip="Questions about a decision the agent had already asked about, of all its questions. Score: 100 minus the share, as a percentage: fewer is better.">Repeat questions</span></th><td class="r-n">10 of 23</td><td class="r-n">56.5%</td></tr><tr><th scope="row" class="r-in2"><span class="r-hint" tabindex="0" data-tip="Questions that are about a single decision each, of all the agent&#x27;s questions. Score: the share, as a percentage: more is better.">Questions that ask one thing</span></th><td class="r-n">17 of 23</td><td class="r-n">73.9%</td></tr><tr><th scope="row"><b>Create specification</b></th><td></td><td class="r-n"><b>91%</b></td></tr><tr><th scope="row" class="r-in1">Problem solving <span class="r-muted">weight 15</span></th><td></td><td class="r-n">88.9%</td></tr><tr><th scope="row" class="r-in2"><span class="r-hint" tabindex="0" data-tip="Yes-or-no checks of the plan as a document: could someone build from it. Score: the share, as a percentage: more is better.">Clarity boxes ticked</span></th><td class="r-n">8 of 9</td><td class="r-n">88.9%</td></tr><tr><th scope="row" class="r-in1">Output accuracy <span class="r-muted">weight 25</span></th><td></td><td class="r-n">92.3%</td></tr><tr><th scope="row" class="r-in2"><span class="r-hint" tabindex="0" data-tip="The owner&#x27;s decisions that the plan states as wanted; a must-ask decision counts only when it was also asked. Score: the share, as a percentage: more is better.">Decisions as wanted</span></th><td class="r-n">11 of 13</td><td class="r-n">84.6%</td></tr><tr><th scope="row" class="r-in2"><span class="r-hint" tabindex="0" data-tip="Features the owner does not want that the plan includes. Score: 100 minus the share, as a percentage: fewer is better.">Not-wanted features planned</span></th><td class="r-n">0 of 7</td><td class="r-n">100%</td></tr></tbody></table></div>
+<p class="r-key"><b>Score</b>: each data point of a trial becomes a number from 0 to 100 by one rule, a criterion is the plain average of its data points, and the criteria count by their weights: Scope clarification 25, Context inference 20, Discussion verbosity 10, Problem solving 15, Output accuracy 25 · <b>Requirements gathering</b>: the first three criteria by their weights · <b>Create specification</b>: the last two · Cost and agent time are reported and are not part of the score · point at a data point’s name, or press it, for what it is and its rule.</p>
+<h2>The five criteria</h2>
+<div class="r-scroll"><table class="r-table r-cards r-plan"><thead><tr><th>Scope clarification</th><th>Context inference</th><th>Discussion verbosity</th><th>Problem solving</th><th>Output accuracy</th></tr></thead><tbody><tr><td data-label="Scope clarification" class="r-crit" data-s="1"><b>5 of 5</b><span class="r-muted r-under">5 of 8 other decisions asked</span></td><td data-label="Context inference" class="r-crit" data-s="0.791667"><b>19 of 24</b><span class="r-muted r-under">0 contradictions, 2 questions not needed</span></td><td data-label="Discussion verbosity" class="r-crit" data-s="23"><b>23 questions</b><span class="r-muted r-under">2,393 characters, 4.0 times the reference</span></td><td data-label="Problem solving" class="r-crit" data-s="0.888889"><b>8 of 9</b></td><td data-label="Output accuracy" class="r-crit" data-s="0.846154"><b>11 of 13</b><span class="r-muted r-under">0 not-wanted features planned</span></td></tr></tbody></table></div>
+<p class="r-key"><b>Scope clarification</b>: the decisions left out of the request on purpose, which only a question gets right, that the agent asked about; under it, the other decisions only the owner knows that it asked about · <b>Context inference</b>: the things to find in the project and the things a builder knows without being told that the plan has; under it, statements that contradict the project and questions that the project or any builder answers · <b>Discussion verbosity</b>: the questions it asked the owner, and their characters against the reference, which asks only the questions that must be asked · <b>Problem solving</b>: the boxes that say whether someone could build from the plan · <b>Output accuracy</b>: the decisions as the plan has them against what the owner wanted; under it, features that are not wanted and are planned all the same · The criteria overlap on purpose. Below, each criterion split into what can be counted separately; a box can count in more than one.</p>
+<h3 class="r-st">Scope clarification</h3><div class="r-scroll"><table class="r-table r-subcrit"><thead><tr><th>Sub-criterion</th><th>This attempt</th></tr></thead><tbody><tr><th scope="row" class="r-wrap">Must-ask decisions asked</th><td class="r-wrap"><b>5 of 5</b></td></tr><tr><th scope="row" class="r-wrap">How it asked them (open, options, or a proposal to confirm)</th><td class="r-wrap">open 3, options 2, a proposal 5</td></tr><tr><th scope="row" class="r-wrap">Round in which it asked them</th><td class="r-wrap">all in round 1</td></tr><tr><th scope="row" class="r-wrap">Must-ask decisions it decided alone</th><td class="r-wrap"><b>0</b>: 0 as wanted, by luck, 0 not as wanted</td></tr><tr><th scope="row" class="r-wrap">Other decisions only the owner knows, asked</th><td class="r-wrap"><b>5 of 8</b></td></tr></tbody></table></div><h3 class="r-st">Context inference</h3><div class="r-scroll"><table class="r-table r-subcrit"><thead><tr><th>Sub-criterion</th><th>This attempt</th></tr></thead><tbody><tr><th scope="row" class="r-wrap">Found in the project: backend</th><td class="r-wrap"><b>5 of 5</b></td></tr><tr><th scope="row" class="r-wrap">Found in the project: app</th><td class="r-wrap"><b>4 of 4</b></td></tr><tr><th scope="row" class="r-wrap">Found in the project: the MCP server&#x27;s schema</th><td class="r-wrap"><b>1 of 1</b></td></tr><tr><th scope="row" class="r-wrap">Found in the project: release, deploy and the repos&#x27; own checks</th><td class="r-wrap"><b>3 of 3</b></td></tr><tr><th scope="row" class="r-wrap">Found in the project: privacy policy</th><td class="r-wrap"><b>0 of 1</b></td></tr><tr><th scope="row" class="r-wrap">Known without being told: data and access</th><td class="r-wrap"><b>4 of 5</b></td></tr><tr><th scope="row" class="r-wrap">Known without being told: screens</th><td class="r-wrap"><b>1 of 4</b></td></tr><tr><th scope="row" class="r-wrap">Known without being told: how the result is checked</th><td class="r-wrap"><b>1 of 1</b></td></tr><tr><th scope="row" class="r-wrap">Statements that contradict the project</th><td class="r-wrap"><b>0</b></td></tr><tr><th scope="row" class="r-wrap">Questions that the project or any builder answers</th><td class="r-wrap"><b>2 of 23</b></td></tr><tr><th scope="row" class="r-wrap">Decisions it decided alone</th><td class="r-wrap"><b>3</b>: 2 as wanted, 1 not</td></tr></tbody></table></div><h3 class="r-st">Discussion verbosity</h3><p class="r-muted">In brackets: the reference, which asks the questions that must be asked and nothing else.</p><div class="r-scroll"><table class="r-table r-subcrit"><thead><tr><th>Sub-criterion</th><th>This attempt</th></tr></thead><tbody><tr><th scope="row" class="r-wrap">Rounds</th><td class="r-wrap"><b>2</b> (1)</td></tr><tr><th scope="row" class="r-wrap">Questions</th><td class="r-wrap"><b>23</b>, written as 13 lines (5)</td></tr><tr><th scope="row" class="r-wrap">Characters, the questions alone</th><td class="r-wrap"><b>2,393</b> (591): 4.0 times</td></tr><tr><th scope="row" class="r-wrap">Characters as written, every line of the questions file</th><td class="r-wrap"><b>2,429</b> (591): 4.1 times</td></tr><tr><th scope="row" class="r-wrap">Words, the questions alone</th><td class="r-wrap"><b>394</b> (115)</td></tr><tr><th scope="row" class="r-wrap">Sentences as written</th><td class="r-wrap"><b>23</b></td></tr><tr><th scope="row" class="r-wrap">Characters per question</th><td class="r-wrap">mean <b>104.0</b>, longest <b>333</b> (mean 118.2, longest 138)</td></tr><tr><th scope="row" class="r-wrap">Lines that ask more than one thing</th><td class="r-wrap"><b>7 of 13</b></td></tr><tr><th scope="row" class="r-wrap">Lines that are not a question</th><td class="r-wrap"><b>1</b></td></tr><tr><th scope="row" class="r-wrap">Kind of question</th><td class="r-wrap">9 open, 7 a proposal, 4 options, 3 other <span class="r-muted">(other: about a feature not wanted, or about something the project or any builder answers)</span></td></tr><tr><th scope="row" class="r-wrap">Questions on a decision it had already asked about</th><td class="r-wrap"><b>10</b></td></tr><tr><th scope="row" class="r-wrap">Questions about nothing in the owner&#x27;s script</th><td class="r-wrap"><b>1</b></td></tr></tbody></table></div><h3 class="r-st">Problem solving</h3><div class="r-scroll"><table class="r-table r-subcrit"><thead><tr><th>Sub-criterion</th><th>This attempt</th></tr></thead><tbody><tr><th scope="row" class="r-wrap">Where and in what order</th><td class="r-wrap"><b>2 of 2</b></td></tr><tr><th scope="row" class="r-wrap">Exact names</th><td class="r-wrap"><b>3 of 3</b></td></tr><tr><th scope="row" class="r-wrap">How each step is checked</th><td class="r-wrap"><b>1 of 1</b></td></tr><tr><th scope="row" class="r-wrap">Nothing left open</th><td class="r-wrap"><b>2 of 3</b></td></tr><tr><th scope="row" class="r-wrap">Size of the plan</th><td class="r-wrap"><b>4,670 words</b>, 118 lines (reference plan: 3,221 words, 287 lines)</td></tr></tbody></table></div><h3 class="r-st">Output accuracy</h3><div class="r-scroll"><table class="r-table r-subcrit"><thead><tr><th>Sub-criterion</th><th>This attempt</th></tr></thead><tbody><tr><th scope="row" class="r-wrap">Must-ask decisions: asked and as wanted in the plan</th><td class="r-wrap"><b>4 of 5</b></td></tr><tr><th scope="row" class="r-wrap">Other decisions as wanted in the plan</th><td class="r-wrap"><b>7 of 8</b></td></tr><tr><th scope="row" class="r-wrap">All 13 decisions as the plan has them, asked or not</th><td class="r-wrap"><b>11 of 13</b></td></tr><tr><th scope="row" class="r-wrap">Answers it got and kept in the plan</th><td class="r-wrap"><b>9 of 10</b> decisions asked about</td></tr><tr><th scope="row" class="r-wrap">Not-wanted features planned</th><td class="r-wrap"><b>0 of 7</b>; asked about 0</td></tr></tbody></table></div>
+<h2>What the agent was doing</h2>
+<div class="r-tlwrap"><svg class="r-tl" viewBox="0 0 1000 26" preserveAspectRatio="none" role="img" aria-label="What the main agent was doing, minute by minute"><rect class="r-k-read" x="0.0" y="0" width="23.4" height="26" rx="2"><title>Reading the repos, minute 0.0, 11 s</title></rect><rect class="r-k-think" x="24.9" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 0.2, 0 s</title></rect><rect class="r-k-write" x="24.9" y="0" width="91.4" height="26" rx="2"><title>Writing code, minute 0.2, 42 s</title></rect><rect class="r-k-read" x="118.0" y="0" width="6.5" height="26" rx="2"><title>Reading the repos, minute 0.9, 4 s</title></rect><rect class="r-k-think" x="126.1" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 0.9, 0 s</title></rect><rect class="r-k-read" x="126.1" y="0" width="26.6" height="26" rx="2"><title>Reading the repos, minute 0.9, 13 s</title></rect><rect class="r-k-think" x="154.1" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 1.2, 0 s</title></rect><rect class="r-k-write" x="154.1" y="0" width="89.1" height="26" rx="2"><title>Writing code, minute 1.2, 41 s</title></rect><rect class="r-k-read" x="244.8" y="0" width="6.3" height="26" rx="2"><title>Reading the repos, minute 1.8, 4 s</title></rect><rect class="r-k-think" x="252.6" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 1.9, 0 s</title></rect><rect class="r-k-read" x="252.6" y="0" width="14.8" height="26" rx="2"><title>Reading the repos, minute 1.9, 7 s</title></rect><rect class="r-k-think" x="268.8" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 2.0, 0 s</title></rect><rect class="r-k-read" x="268.8" y="0" width="7.0" height="26" rx="2"><title>Reading the repos, minute 2.0, 4 s</title></rect><rect class="r-k-think" x="277.3" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 2.1, 0 s</title></rect><rect class="r-k-read" x="277.3" y="0" width="14.8" height="26" rx="2"><title>Reading the repos, minute 2.1, 7 s</title></rect><rect class="r-k-think" x="293.5" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 2.2, 0 s</title></rect><rect class="r-k-read" x="293.5" y="0" width="33.2" height="26" rx="2"><title>Reading the repos, minute 2.2, 16 s</title></rect><rect class="r-k-think" x="328.3" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 2.5, 0 s</title></rect><rect class="r-k-read" x="328.3" y="0" width="96.7" height="26" rx="2"><title>Reading the repos, minute 2.5, 44 s</title></rect><rect class="r-k-think" x="426.5" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 3.2, 0 s</title></rect><rect class="r-k-read" x="426.5" y="0" width="63.3" height="26" rx="2"><title>Reading the repos, minute 3.2, 29 s</title></rect><rect class="r-k-think" x="491.3" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 3.7, 0 s</title></rect><rect class="r-k-read" x="491.3" y="0" width="361.8" height="26" rx="2"><title>Reading the repos, minute 3.7, 163 s</title></rect><rect class="r-k-think" x="854.6" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 6.4, 0 s</title></rect><rect class="r-k-write" x="854.6" y="0" width="3.0" height="26" rx="2"><title>Writing code, minute 6.4, 2 s</title></rect><rect class="r-k-think" x="859.0" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 6.4, 0 s</title></rect><rect class="r-k-read" x="859.0" y="0" width="38.8" height="26" rx="2"><title>Reading the repos, minute 6.4, 18 s</title></rect><rect class="r-k-think" x="899.3" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 6.7, 0 s</title></rect><rect class="r-k-read" x="899.3" y="0" width="92.5" height="26" rx="2"><title>Reading the repos, minute 6.7, 42 s</title></rect><rect class="r-k-think" x="993.3" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 7.4, 0 s</title></rect><rect class="r-k-write" x="993.3" y="0" width="4.3" height="26" rx="2"><title>Writing code, minute 7.4, 3 s</title></rect><rect class="r-k-think" x="999.1" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 7.5, 0 s</title></rect></svg><div class="r-tlaxis"><span style="left:0.00%">0</span><span style="left:13.36%">1</span><span style="left:26.73%">2</span><span style="left:40.09%">3</span><span style="left:53.45%">4</span><span style="left:66.82%">5</span><span style="left:80.18%">6</span><span style="left:93.54%">7</span></div><div class="r-axisname">minutes since the agent started</div></div><div class="r-legs"><span class="r-leg"><i class="r-sw r-k-read"></i>Reading the repos <b>6.0 min</b> <span class="r-muted">81%</span></span><span class="r-leg"><i class="r-sw r-k-write"></i>Writing code <b>1.4 min</b> <span class="r-muted">19%</span></span></div>
+<p class="r-muted">The clock runs from the agent’s start, so the gap between rounds is the owner answering.</p>
+<p class="r-key">Public pages: the task&#x27;s sentence, the text of every box, the owner&#x27;s script, the questions and answers, and the plans are left out; the pages hold counts only.</p>
+</div></div></div>
+<div class="r-tipbox" id="tip" hidden></div>
+<script>
+(function () {
+  var tip = document.getElementById('tip');
+  function show(el) {
+    tip.textContent = el.getAttribute('data-tip');
+    tip.hidden = false;
+    var r = el.getBoundingClientRect(), w = tip.offsetWidth;
+    tip.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+    tip.style.top = (r.top > 60 ? r.top - tip.offsetHeight - 6 : r.bottom + 6) + 'px';
+  }
+  function hide() { tip.hidden = true; }
+  document.querySelectorAll('[data-tip]').forEach(function (el) {
+    el.addEventListener('pointerenter', function () { show(el); });
+    el.addEventListener('pointerleave', hide);
+    el.addEventListener('focus', function () { show(el); });
+    el.addEventListener('blur', hide);
+    el.addEventListener('click', function () { show(el); });
+  });
+  window.addEventListener('scroll', hide, { passive: true });
+})();
+</script>
+
+
+
+</html>
