@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek V4.1 Flash 1214 #3 - selfwise-sharing</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* The results pages. One column, the same type and blue as the design page. Classes start with r-. */
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --ink: #1a2230; --muted: #566174; --line: #d3d9e2; --soft: #eceff4;
+  --accent: #2b59c8;
+  --good: #0aac23; --good-bg: #dff3e5; --good-soft: #9bd9a8;
+  --bad: #dc3c3d; --bad-bg: #fde4e2;
+  --warn-bg: #fff4d4; --warn-line: #c2961c;
+  --c1: #257de0; --c2: #f47230; --c3: #00b894; --c0: #b3bcc9;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151c; --surface: #181e27; --ink: #e3e8f0; --muted: #98a4b6; --line: #2d3644; --soft: #222a36;
+    --accent: #86a8ff;
+    --good: #0aac23; --good-bg: #15301e; --good-soft: #1f6b33;
+    --bad: #eb6263; --bad-bg: #3b1b1a;
+    --warn-bg: #372c0e; --warn-line: #b08a22;
+    --c1: #338ced; --c2: #e76624; --c3: #00a888; --c0: #4a5566;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151c; --surface: #181e27; --ink: #e3e8f0; --muted: #98a4b6; --line: #2d3644; --soft: #222a36;
+  --accent: #86a8ff;
+  --good: #0aac23; --good-bg: #15301e; --good-soft: #1f6b33;
+  --bad: #eb6263; --bad-bg: #3b1b1a;
+  --warn-bg: #372c0e; --warn-line: #b08a22;
+  --c1: #338ced; --c2: #e76624; --c3: #00a888; --c0: #4a5566;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.5;
+  padding: 0 0 64px;
+}
+a { color: var(--accent); }
+code { font-family: var(--mono); font-size: 0.86em; background: var(--soft); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.r-page { max-width: 1240px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.r-body { padding: 18px 16px 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.r-body > * { margin: 0; }
+/* The navigation of every page: a bar across the top at every width, with the site's name, the two groups of
+   assessments and the method page, in place of a column at the left. The bar spans the window; what is in it lines up with a page up to 1240 px wide. On a
+   narrow phone the two groups are two halves of the width under the name. The method page takes the rules from
+   here to the next marker. */
+.r-site {
+  background: var(--surface); border-bottom: 1px solid var(--line);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.r-sitein { max-width: 1240px; margin: 0 auto; min-height: 52px; display: flex; align-items: stretch; gap: 0 28px; }
+.r-brand { align-self: center; font-size: 1.06rem; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.r-tabs { display: flex; align-items: stretch; gap: 22px; }
+.r-tab {
+  display: flex; align-items: center; padding-top: 2px; border-bottom: 2px solid transparent;
+  font-size: 0.95rem; color: var(--muted); text-decoration: none; white-space: nowrap;
+}
+.r-tab:hover { color: var(--ink); }
+.r-tab.r-tabon { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
+.r-how { margin-left: auto; font-size: 0.86rem; }
+.r-brand:focus-visible, .r-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
+@media (max-width: 560px) {
+  .r-sitein { flex-wrap: wrap; }
+  .r-brand, .r-how { padding-top: 10px; padding-bottom: 4px; }
+  .r-tabs { order: 3; flex: 0 0 100%; gap: 0; }
+  .r-tabs > .r-tab { flex: 1; justify-content: center; padding: 8px 0; }
+}
+/* end of the navigation */
+.r-shell {
+  display: grid; grid-template-columns: minmax(0, 1240px); justify-content: center; align-items: start;
+  padding-top: 20px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.r-shell > * { min-width: 0; }
+.r-shell > .r-page { margin: 0; }
+.r-crumb { font-size: 0.86rem; color: var(--muted); }
+.r-crumb a { color: var(--muted); }
+h1.r-h { font-size: 1.4rem; font-weight: 600; line-height: 1.25; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; text-wrap: balance; }
+.r-hh { font-weight: 500; }
+.r-sub { color: var(--muted); font-size: 0.9rem; max-width: 100ch; }
+.r-body h2 { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.r-tag { font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 0.8rem; background: var(--soft); border-radius: 4px; padding: 1px 6px; }
+.r-muted { color: var(--muted); font-size: 0.88em; font-weight: 400; }
+.r-link { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.r-key { color: var(--muted); font-size: 0.82rem; max-width: 110ch; }
+.r-list { padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem; max-width: 100ch; }
+.r-under { display: block; margin-top: 3px; }
+.r-note { border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 8px; padding: 8px 12px; font-size: 0.92rem; }
+
+.r-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.r-chip { font-size: 0.82rem; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; background: var(--surface); }
+
+.r-scroll { overflow-x: auto; }
+.r-table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+.r-table th, .r-table td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+.r-table thead th { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); vertical-align: bottom; }
+.r-table tbody th { font-weight: 500; }
+.r-table .r-n { text-align: right; font-variant-numeric: tabular-nums; }
+.r-table td.r-wrap { white-space: normal; min-width: 12em; }
+.r-num { font-variant-numeric: tabular-nums; }
+.r-bad { color: var(--bad); font-weight: 600; }
+/* A text with more behind it: the tip shows on hover, on focus and on a press. */
+.r-hint { cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
+.r-hint:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* A table whose rows can be ordered by a column: the heading is a button, the arrow says which way. */
+.r-sortbtn { font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; text-align: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; display: inline-flex; align-items: flex-end; gap: 4px; }
+.r-sortbtn::after { content: "\2195"; opacity: 0.4; font-size: 1.05em; line-height: 1.2; }
+.r-sortbtn:hover, th[aria-sort="ascending"] .r-sortbtn, th[aria-sort="descending"] .r-sortbtn { color: var(--ink); }
+.r-sortbtn:hover::after { opacity: 0.8; }
+th[aria-sort="ascending"] .r-sortbtn::after { content: "\2191"; opacity: 1; color: var(--accent); }
+th[aria-sort="descending"] .r-sortbtn::after { content: "\2193"; opacity: 1; color: var(--accent); }
+.r-sortbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.r-sortby { display: none; font-size: 0.86rem; color: var(--muted); }
+.r-sortby select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; max-width: 100%; }
+
+/* A filter over the configurations table: a tick box per row, and an unticked row leaves the table. */
+.r-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.r-filter { position: relative; font-size: 0.86rem; }
+.r-filter > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); }
+.r-filter > summary::-webkit-details-marker { display: none; }
+.r-filter > summary::after { content: "\25BE"; color: var(--muted); }
+.r-filter[open] > summary::after { content: "\25B4"; }
+.r-filter > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.r-fcount { color: var(--muted); }
+.r-fmenu { position: absolute; z-index: 15; top: calc(100% + 4px); left: 0; width: 340px; max-width: 88vw; max-height: 60vh; overflow: auto; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14); }
+.r-fbtns { display: flex; gap: 8px; padding-bottom: 8px; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
+.r-fbtns button { font: inherit; color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 2px 9px; cursor: pointer; }
+.r-fitem { display: flex; gap: 8px; align-items: flex-start; padding: 4px 2px; color: var(--ink); cursor: pointer; }
+.r-fitem input { margin: 3px 0 0; }
+.r-fitem b { font-weight: 600; }
+.r-fitem span { display: block; }
+.r-off { display: none !important; }
+.r-types .r-fmenu { width: 220px; }
+
+/* The front page: no box around all of it, a box per view, and the filters above the boxes. */
+.r-open { background: none; border: 0; border-radius: 0; }
+.r-open > .r-body { padding: 0; gap: 14px; }
+.r-box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.r-box > * { margin: 0; }
+.r-box > h2 { margin-top: 0; }
+.r-top { margin-top: 4px; }
+
+/* The chart: filled dots are on the front, hollow ones are not; names and numbers stay in the text colours. */
+.r-pick { display: inline-flex; align-items: center; gap: 6px; font-size: 0.86rem; color: var(--muted); }
+.r-pick select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; max-width: 100%; }
+.r-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.84rem; color: var(--muted); }
+.r-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.r-dot { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.r-dot-on { background: var(--c1); }
+.r-dot-off { border: 1.5px solid var(--muted); }
+.r-dot-line { width: 16px; height: 2px; border-radius: 1px; background: var(--c1); }
+.r-plot svg { display: block; width: 100%; overflow: visible; }
+.r-pg { stroke: var(--soft); stroke-width: 1; }
+.r-px { stroke: var(--line); stroke-width: 1; }
+.r-pt { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.r-pa { fill: var(--muted); font-size: 12px; font-weight: 600; }
+.r-pl { fill: none; stroke: var(--c1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.r-pon { fill: var(--c1); stroke: var(--surface); stroke-width: 2; }
+.r-poff { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; }
+.r-pn { fill: var(--muted); font-size: 12px; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.r-pn-on { fill: var(--ink); font-weight: 600; }
+.r-ph { fill: transparent; cursor: pointer; outline: none; }
+.r-ph:focus-visible { stroke: var(--accent); stroke-width: 2; }
+.r-tipbox b, .r-tipbox span { display: block; }
+.r-tipbox { white-space: pre-line; }
+/* The front table's Surprise column: a yellow sign with its word, or a quiet tick. */
+.r-flag { display: inline-flex; align-items: center; gap: 5px; font-size: 0.8rem; padding: 2px 9px; border-radius: 999px; border: 1px solid transparent; color: var(--muted); white-space: nowrap; cursor: help; }
+.r-flag-on { background: var(--warn-bg); border-color: var(--warn-line); color: var(--ink); font-weight: 600; }
+.r-flag-ok, .r-flag-na { padding-left: 0; }
+.r-flag:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* the task page's table: three attempt rows per configuration */
+.r-att tbody { border-top: 2px solid var(--line); }
+.r-att tbody:first-of-type { border-top: 0; }
+.r-att th, .r-att td { padding-left: 5px; padding-right: 5px; }
+.r-att .r-cfg { vertical-align: top; padding-top: 12px; }
+.r-att .r-cfg b { font-size: 1rem; font-weight: 600; }
+.r-att .r-cfg span { display: block; }
+.r-att .r-mean b { font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* the count of hidden tests over its squares */
+.r-score { display: grid; row-gap: 3px; justify-items: start; font-variant-numeric: tabular-nums; }
+.r-att .r-one b { font-size: 1.05rem; font-weight: 600; }
+/* a category's score over what it counts, both at the right edge of their column */
+.r-cat { display: inline-grid; justify-items: end; row-gap: 1px; font-variant-numeric: tabular-nums; cursor: help; }
+.r-cat b { font-weight: 500; }
+.r-cat .r-muted { font-size: 0.74rem; white-space: nowrap; }
+.r-cat.r-bad b { font-weight: 600; }
+.r-cat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.r-meter { display: grid; grid-template-columns: 1fr; justify-items: end; min-width: 56px; }
+.r-bar { display: block; height: 4px; background: var(--soft); border-radius: 2px; margin-top: 4px; width: 100%; }
+.r-bar i { display: block; height: 100%; background: var(--c1); border-radius: 2px; }
+
+.r-pill { display: inline-flex; gap: 5px; align-items: center; font-size: 0.82rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; border: 1px solid; color: var(--ink); white-space: nowrap; }
+.r-pass { background: var(--good-bg); border-color: var(--good); }
+.r-fail, .r-error { background: var(--bad-bg); border-color: var(--bad); }
+
+.r-strip { display: inline-flex; gap: 4px; vertical-align: middle; }
+/* In a table of attempts a long strip goes onto more lines, part by part, so the table stays on the page. */
+.r-att .r-score .r-strip { flex-wrap: wrap; row-gap: 3px; max-width: 184px; }
+.r-sqg { display: inline-flex; gap: 2px; }
+.r-sq { display: inline-block; width: 6px; height: 14px; border-radius: 2px; }
+.r-sq-ok { background: var(--good); }
+.r-sq-no { background: var(--surface); border: 2px solid var(--bad); }
+.r-front th.r-cfg { text-align: left; }
+/* The cost column takes the width the other columns leave, with its number at the left, next to the score. */
+.r-front .r-rest { width: 100%; }
+.r-front .r-rest .r-meter { justify-items: start; }
+.r-feature { min-width: 300px; }
+.r-key .r-sq { vertical-align: -2px; margin: 0 3px 0 6px; }
+.r-sq:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.r-st { font-size: 0.95rem; margin: 18px 0 6px; }
+.r-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.r-two > div { min-width: 0; }
+.r-two p { margin: 0 0 4px; }
+.r-sd { background: var(--warn-bg); box-shadow: inset 3px 0 0 var(--warn-line); margin: 0 -12px; padding: 0 12px; }
+.r-tag-d { background: var(--warn-bg); border: 1px solid var(--warn-line); }
+@media (max-width: 760px) { .r-two { grid-template-columns: 1fr; } }
+.r-cmd, .r-screen, .r-log { font-family: var(--mono); font-size: 0.78rem; line-height: 1.45; background: var(--soft); border-radius: 8px; padding: 10px 12px; overflow-x: auto; white-space: pre; }
+.r-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.r-tile { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.r-tile span { font-size: 0.8rem; color: var(--muted); }
+.r-tile b { font-size: 1.2rem; font-weight: 600; }
+.r-tile em { font-style: normal; font-size: 0.8rem; color: var(--muted); }
+
+.r-tlwrap { display: flex; flex-direction: column; gap: 2px; }
+.r-tl { width: 100%; height: 26px; display: block; }
+.r-tl-sub { height: 14px; }
+.r-tlaxis { position: relative; height: 18px; font-size: 0.76rem; color: var(--muted); font-variant-numeric: tabular-nums; border-top: 1px solid var(--line); margin-top: 3px; }
+.r-tlaxis span { position: absolute; top: 2px; padding-left: 4px; border-left: 1px solid var(--line); }
+.r-axisname { font-size: 0.78rem; color: var(--muted); }
+.r-k-read { fill: var(--c1); background: var(--c1); }
+.r-k-write { fill: var(--c2); background: var(--c2); }
+.r-k-check { fill: var(--c3); background: var(--c3); }
+.r-k-think { fill: var(--c0); background: var(--c0); }
+.r-k-wait { fill: var(--soft); background: var(--soft); stroke: var(--c0); stroke-width: 1; vector-effect: non-scaling-stroke; box-shadow: inset 0 0 0 1px var(--c0); }
+.r-track { fill: var(--line); }
+.r-lanecap { font-size: 0.8rem; margin-top: 6px; overflow-wrap: anywhere; }
+.r-lanecap:first-child { margin-top: 0; }
+.r-legs { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.86rem; }
+.r-leg { display: inline-flex; gap: 6px; align-items: center; }
+.r-sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+.r-checks { display: flex; flex-wrap: wrap; gap: 6px; }
+.r-summary { border-left: 3px solid var(--line); padding-left: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 0.94rem; max-width: 80ch; }
+.r-summary p, .r-summary ul { margin: 0; }
+.r-summary ul { padding-left: 1.2em; }
+.r-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.92rem; }
+details.r-more { font-size: 0.9rem; }
+details.r-more summary { cursor: pointer; color: var(--muted); }
+details.r-more > * + * { margin-top: 8px; }
+/* The Reasoning pages: a criterion's cell is a figure over a small line, and both may wrap. */
+.r-plan th, .r-plan td { vertical-align: top; }
+.r-plan thead th { white-space: normal; vertical-align: bottom; }
+.r-plan td.r-crit { white-space: normal; min-width: 6.6em; max-width: 12em; font-variant-numeric: tabular-nums; }
+.r-plan td.r-crit b { font-weight: 600; }
+.r-plan td.r-attn { white-space: normal; min-width: 7em; max-width: 10em; }
+/* The Reasoning table (table.r-matrix): the score, its groups, criteria and data points on rows, one column per
+   configuration or attempt. A cell's tint (--t) is its score; the numbers stay in the text colour. */
+.r-check { display: inline-flex; align-items: center; gap: 6px; font-size: 0.86rem; color: var(--muted); }
+.r-matrix th, .r-matrix td { padding: 6px 8px; }
+.r-matrix thead th { text-transform: none; letter-spacing: 0; font-size: 0.86rem; color: var(--ink); white-space: normal; min-width: 6.4em; }
+.r-matrix thead th .r-muted, .r-matrix thead th .r-link { display: block; font-size: 0.72rem; font-weight: 400; }
+.r-matrix thead th.r-mhint { font-size: 0.72rem; font-weight: 400; color: var(--muted); min-width: 0; }
+.r-matrix tbody th { position: sticky; left: 0; z-index: 1; background: var(--surface); padding: 0; white-space: normal; min-width: 15.5em; }
+.r-rowbtn { font: inherit; color: inherit; text-align: left; background: none; border: 0; margin: 0; padding: 6px 8px; width: 100%; cursor: pointer; display: block; }
+.r-rowbtn:hover { background: var(--soft); }
+.r-rowbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.r-rowbtn[data-by] { color: var(--accent); }
+.r-rowbtn[data-by]::after { content: "  \25C2  columns by this, " attr(data-by); font-size: 0.72rem; font-weight: 400; white-space: nowrap; }
+.r-rowtext { display: block; padding: 6px 8px; }
+.r-matrix .r-m-score th, .r-matrix .r-m-group th { font-weight: 600; }
+.r-matrix .r-m-score td { font-size: 1.05rem; font-weight: 600; }
+.r-matrix .r-m-group td { font-weight: 600; }
+.r-matrix .r-m-criterion .r-rowbtn { padding-left: 22px; }
+.r-matrix .r-m-point .r-rowbtn { padding-left: 38px; color: var(--muted); font-weight: 400; font-size: 0.84rem; }
+.r-matrix .r-m-point .r-rowbtn[data-by] { color: var(--accent); }
+.r-matrix .r-m-point td { font-size: 0.84rem; }
+.r-matrix .r-m-first th, .r-matrix .r-m-first td { border-top: 2px solid var(--line); }
+.r-matrix td[style] { background: color-mix(in srgb, var(--c1) var(--t), var(--surface)); }
+.r-matrix td.r-best { font-weight: 700; }
+.r-matrix td[data-tip] { cursor: help; }
+.r-nopoints .r-m-point { display: none; }
+/* The chart under it: a line per row of the score, a dot per column. The picked column's dot is larger and blue. */
+.r-line, .r-laxis { display: grid; grid-template-columns: minmax(7.5rem, 15rem) 1fr 3.8rem; gap: 0 12px; align-items: center; }
+.r-line { padding: 3px 0; border-bottom: 1px solid var(--line); font-size: 0.88rem; }
+.r-line-score .r-lname, .r-line-group .r-lname { font-weight: 600; }
+.r-line-criterion .r-lname { padding-left: 14px; }
+.r-line-point .r-lname { padding-left: 28px; font-size: 0.82rem; color: var(--muted); }
+.r-lname { cursor: help; }
+.r-lname:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.r-ltrack { position: relative; height: 22px; margin: 0 11px; }
+.r-ltrack::before { content: ""; position: absolute; left: -11px; right: -11px; top: 10px; height: 2px; border-radius: 1px; background: var(--line); }
+.r-ldot { position: absolute; top: 0; width: 22px; height: 22px; margin-left: -11px; padding: 0; border: 0; background: none; cursor: pointer; }
+.r-ldot::before { content: ""; position: absolute; left: 5px; top: 5px; width: 8px; height: 8px; box-sizing: content-box; border-radius: 50%; background: var(--muted); border: 2px solid var(--surface); }
+.r-ldot-on { z-index: 2; }
+.r-ldot-on::before { left: 3px; top: 3px; width: 12px; height: 12px; background: var(--c1); }
+.r-ldot:focus-visible { outline: 2px solid var(--accent); border-radius: 50%; }
+.r-lval { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.r-laxis { color: var(--muted); font-size: 0.72rem; }
+.r-lticks { display: flex; justify-content: space-between; margin: 0 11px; }
+.r-lticks i { font-style: normal; }
+.r-dot-other { background: var(--muted); }
+.r-scoretab { max-width: 760px; }
+.r-scoretab th, .r-scoretab td { white-space: normal; }
+.r-scoretab th[scope="row"] { font-weight: 400; }
+.r-scoretab .r-in1 { padding-left: 24px; }
+.r-scoretab .r-in2 { padding-left: 44px; color: var(--muted); }
+.r-subcrit { table-layout: fixed; max-width: 980px; }
+.r-subcrit th, .r-subcrit td { white-space: normal; }
+.r-subcrit thead th:first-child { width: 46%; }
+.r-subcrit th[scope="row"] { font-weight: 400; }
+.r-match td.r-wrap { min-width: 10em; }
+.r-match td.r-wrap { max-width: 34em; }
+.r-match td, .r-subcrit td, .r-subcrit th { vertical-align: top; }
+.r-boxes li .r-pill { font-size: 0.74rem; padding: 0 7px; }
+.r-who { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+.r-say { font-family: var(--mono); font-size: 0.78rem; line-height: 1.5; background: var(--soft); border-radius: 8px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 110ch; }
+.r-tipbox { position: fixed; z-index: 20; max-width: 280px; background: var(--ink); color: var(--bg); font-size: 0.8rem; padding: 6px 9px; border-radius: 6px; pointer-events: none; }
+
+@media (max-width: 700px) {
+  .r-sorthint { display: none; }
+  .r-sortby { display: grid; gap: 4px; margin: 8px 0 2px; }
+  .r-fmenu { position: static; width: auto; max-height: none; box-shadow: none; margin-top: 6px; }
+  .r-cards thead { display: none; }
+  .r-cards, .r-cards tbody { display: block; }
+  .r-cards tbody { padding: 6px 0; }
+  .r-cards tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .r-cards tbody tr:last-child { border-bottom: 0; }
+  .r-cards th, .r-cards td { border: 0; padding: 0; white-space: normal; text-align: left; }
+  .r-cards .r-n { text-align: left; }
+  .r-cards th.r-cfg, .r-cards .r-wide { grid-column: 1 / -1; }
+  .r-cards .r-cfg span { display: inline; margin-left: 8px; }
+  .r-cards td.r-cfg { grid-column: 1 / -1; }
+  .r-cards td::before { content: attr(data-label); display: block; font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .r-cards .r-score { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+  .r-cards .r-cat { justify-items: start; }
+  .r-cards .r-score .r-strip { flex-basis: 100%; flex-wrap: wrap; }
+  .r-cards .r-meter { justify-items: start; max-width: 140px; }
+  .r-matrix tbody th { min-width: 8.6em; max-width: 8.6em; }
+  .r-matrix thead th { font-size: 0.72rem; padding: 6px 4px; min-width: 0; }
+  .r-matrix thead th .r-muted { display: none; }
+  .r-matrix thead th.r-mhint { font-size: 0.66rem; }
+  .r-matrix td { padding: 6px 5px; font-size: 0.8rem; }
+  .r-matrix .r-m-score td { font-size: 0.9rem; }
+  .r-matrix .r-m-point td { font-size: 0.78rem; }
+  .r-rowbtn .r-muted, .r-rowtext .r-muted { display: none; }
+  .r-rowbtn[data-by]::after { content: " \25C2"; }
+  .r-matrix .r-m-criterion .r-rowbtn { padding-left: 14px; }
+  .r-matrix .r-m-point .r-rowbtn { padding-left: 20px; font-size: 0.78rem; }
+  .r-rowbtn, .r-rowtext { overflow-wrap: anywhere; }
+  .r-lines-tools .r-pick { display: grid; gap: 4px; width: 100%; }
+  .r-lines-tools .r-pick select { width: 100%; min-width: 0; }
+  .r-line { grid-template-columns: 1fr auto; padding: 5px 0 1px; }
+  .r-ltrack { grid-column: 1 / -1; grid-row: 2; }
+  .r-laxis { grid-template-columns: 1fr; }
+  .r-laxis > span:first-child, .r-laxis > span:last-child { display: none; }
+}
+</style>
+<header class="r-site"><nav class="r-sitein" aria-label="Athlos"><a class="r-brand" href="../index.html">Athlos</a><div class="r-tabs"><a class="r-tab r-tabon" href="../index.html" aria-current="true">Execution</a><a class="r-tab" href="../reasoning.html">Reasoning</a></div><a class="r-tab r-how" href="../method.html">How Athlos measures</a></nav></header>
+<div class="r-shell">
+<div class="r-page"><div class="r-body">
+<div class="r-crumb"><a href="../index.html">Execution</a> / <a href="../tasks/selfwise-sharing.html">selfwise-sharing</a> / <b>DeepSeek V4.1 Flash 1214, effort max, method none, attempt 3</b></div>
+<h1 class="r-h"><span class="r-pill r-pass"><span aria-hidden="true">✓</span> Passed</span> <span>Score 100%</span> <span class="r-hh r-muted">43 of 43 hidden tests</span></h1>
+<p class="r-sub">opencode-v2 2.4.2 · deepseek-v4.1-flash-1214 · effort max · method none · started 2026-12-17 08:51 UTC</p>
+<pre class="r-cmd">harbor run -p tasks/selfwise-sharing -a opencode-v2 \
+  -m openrouter/deepseek/deepseek-v4.1-flash-1214 \
+  --ak skip_install=true \
+  --ak reasoning_effort=max \
+  --ak opencode_config=&#x27;{&quot;providers&quot;:{&quot;openrouter&quot;:{&quot;models&quot;:{&quot;deepseek/deepseek-v4.1-flash-1214&quot;:{&quot;capabilities&quot;:{&quot;reasoning&quot;:{&quot;supported&quot;:true,&quot;effort&quot;:[&quot;none&quot;,&quot;low&quot;,&quot;high&quot;,&quot;max&quot;]}},&quot;limit&quot;:{&quot;context&quot;:1048576,&quot;output&quot;:393216}}}}}}&#x27; \
+  --allow-agent-host openrouter.ai \
+  --job-name selfwise-sharing-r1-opencode-deepseek-1214-max-3</pre>
+<div class="r-tiles">
+  <div class="r-tile"><span>Agent time</span><b>14 min 33 s</b><em>limit 240 min</em></div>
+  <div class="r-tile"><span>Cost, as OpenCode reports it</span><b>$0.15</b><em>13K tokens out, 17.2M cached in</em></div>
+  <div class="r-tile"><span>Turns</span><b>74</b><em>125 tool calls, 0 subagents</em></div>
+  <div class="r-tile"><span>Written</span><b>1938 lines</b><em>29 files, 53 lines removed</em></div>
+</div>
+<p class="r-sub">Whole trial 28 min 32 s: setup 8 s, agent 14 min 33 s, verifier 13 min 44 s · Tokens: 13K out, 17.2M cached in, 0 cache written, 405K other in</p>
+<h2>The score, by category</h2><div class="r-scroll"><table class="r-table" style="width:auto"><thead><tr><th>Category</th><th class="r-n">Share</th><th class="r-n">Working or passed</th><th class="r-n">Score</th></tr></thead><tbody><tr><th scope="row">Core</th><td class="r-n">50</td><td class="r-n">12 of 12 functionalities</td><td class="r-n"><b>100%</b></td></tr><tr><th scope="row">Accuracy</th><td class="r-n">30</td><td class="r-n">19 of 19 functionalities</td><td class="r-n"><b>100%</b></td></tr><tr><th scope="row">Cosmetic</th><td class="r-n">10</td><td class="r-n">2 of 2 tests</td><td class="r-n"><b>100%</b></td></tr><tr><th scope="row">Regression</th><td class="r-n">10</td><td class="r-n">7 of 7 checks</td><td class="r-n"><b>100%</b></td></tr><tr><th scope="row">Overall</th><td></td><td></td><td class="r-n"><b>100%</b></td></tr></tbody></table></div><p class="r-key"><b>Score</b>: four categories with fixed shares, the same for every task: Core 50, Accuracy 30, Cosmetic 10, Regression 10. <b>Core</b>: a person, or another program, can do the thing at all. <b>Accuracy</b>: a computed value is right, or a case off the main path is handled. Both count functionalities, and a functionality works only when every hidden test of it passes. <b>Cosmetic</b>: the exact wording of a text that is only shown, counted in tests. <b>Regression</b>: the repos’ own tests, type check and lint still pass. A category a task has nothing in gives its share to the others.</p>
+<h2>What the agent was doing</h2>
+<div class="r-tlwrap"><svg class="r-tl" viewBox="0 0 1000 26" preserveAspectRatio="none" role="img" aria-label="What the main agent was doing, minute by minute"><rect class="r-k-think" x="0.0" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 0.0, 0 s</title></rect><rect class="r-k-read" x="0.1" y="0" width="1.2" height="26" rx="2"><title>Reading the repos, minute 0.0, 1 s</title></rect><rect class="r-k-think" x="1.5" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 0.0, 0 s</title></rect><rect class="r-k-write" x="1.5" y="0" width="1.2" height="26" rx="2"><title>Writing code, minute 0.0, 0 s</title></rect><rect class="r-k-read" x="1.5" y="0" width="1.2" height="26" rx="2"><title>Reading the repos, minute 0.0, 1 s</title></rect><rect class="r-k-think" x="2.8" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 0.0, 0 s</title></rect><rect class="r-k-read" x="2.8" y="0" width="1.2" height="26" rx="2"><title>Reading the repos, minute 0.0, 1 s</title></rect><rect class="r-k-think" x="3.9" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 0.1, 0 s</title></rect><rect class="r-k-read" x="3.9" y="0" width="1.2" height="26" rx="2"><title>Reading the repos, minute 0.1, 2 s</title></rect><rect class="r-k-think" x="5.7" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 0.1, 0 s</title></rect><rect class="r-k-read" x="5.8" y="0" width="1.2" height="26" rx="2"><title>Reading the repos, minute 0.1, 2 s</title></rect><rect class="r-k-think" x="7.6" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 0.1, 0 s</title></rect><rect class="r-k-read" x="7.6" y="0" width="1.6" height="26" rx="2"><title>Reading the repos, minute 0.1, 3 s</title></rect><rect class="r-k-think" x="10.7" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 0.2, 0 s</title></rect><rect class="r-k-read" x="10.7" y="0" width="14.0" height="26" rx="2"><title>Reading the repos, minute 0.2, 13 s</title></rect><rect class="r-k-think" x="26.2" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 0.4, 0 s</title></rect><rect class="r-k-write" x="26.2" y="0" width="1.2" height="26" rx="2"><title>Writing code, minute 0.4, 0 s</title></rect><rect class="r-k-read" x="26.2" y="0" width="1.2" height="26" rx="2"><title>Reading the repos, minute 0.4, 0 s</title></rect><rect class="r-k-check" x="26.2" y="0" width="1.2" height="26" rx="2"><title>Running tests and checks, minute 0.4, 0 s</title></rect><rect class="r-k-read" x="26.2" y="0" width="1.2" height="26" rx="2"><title>Reading the repos, minute 0.4, 2 s</title></rect><rect class="r-k-think" x="28.3" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 0.4, 0 s</title></rect><rect class="r-k-read" x="28.3" y="0" width="5.2" height="26" rx="2"><title>Reading the repos, minute 0.4, 6 s</title></rect><rect class="r-k-think" x="35.0" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 0.5, 0 s</title></rect><rect class="r-k-read" x="35.1" y="0" width="50.7" height="26" rx="2"><title>Reading the repos, minute 0.5, 45 s</title></rect><rect class="r-k-think" x="87.3" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 1.3, 0 s</title></rect><rect class="r-k-read" x="87.3" y="0" width="16.6" height="26" rx="2"><title>Reading the repos, minute 1.3, 16 s</title></rect><rect class="r-k-think" x="105.4" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 1.5, 0 s</title></rect><rect class="r-k-read" x="105.4" y="0" width="45.8" height="26" rx="2"><title>Reading the repos, minute 1.5, 41 s</title></rect><rect class="r-k-think" x="152.8" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 2.2, 0 s</title></rect><rect class="r-k-read" x="152.8" y="0" width="60.7" height="26" rx="2"><title>Reading the repos, minute 2.2, 54 s</title></rect><rect class="r-k-think" x="215.0" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 3.1, 0 s</title></rect><rect class="r-k-check" x="215.0" y="0" width="1.2" height="26" rx="2"><title>Running tests and checks, minute 3.1, 0 s</title></rect><rect class="r-k-read" x="215.0" y="0" width="1.3" height="26" rx="2"><title>Reading the repos, minute 3.1, 2 s</title></rect><rect class="r-k-think" x="217.8" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 3.1, 0 s</title></rect><rect class="r-k-read" x="217.8" y="0" width="1.2" height="26" rx="2"><title>Reading the repos, minute 3.1, 0 s</title></rect><rect class="r-k-check" x="217.8" y="0" width="1.2" height="26" rx="2"><title>Running tests and checks, minute 3.1, 2 s</title></rect><rect class="r-k-think" x="219.9" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 3.2, 0 s</title></rect><rect class="r-k-write" x="219.9" y="0" width="16.9" height="26" rx="2"><title>Writing code, minute 3.2, 16 s</title></rect><rect class="r-k-think" x="238.3" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 3.4, 0 s</title></rect><rect class="r-k-write" x="238.3" y="0" width="1.3" height="26" rx="2"><title>Writing code, minute 3.4, 2 s</title></rect><rect class="r-k-think" x="241.1" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 3.5, 0 s</title></rect><rect class="r-k-write" x="241.1" y="0" width="1.2" height="26" rx="2"><title>Writing code, minute 3.5, 1 s</title></rect><rect class="r-k-think" x="242.3" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 3.5, 2 s</title></rect><rect class="r-k-check" x="244.5" y="0" width="1.2" height="26" rx="2"><title>Running tests and checks, minute 3.5, 1 s</title></rect><rect class="r-k-think" x="245.2" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 3.5, 0 s</title></rect><rect class="r-k-read" x="245.3" y="0" width="1.2" height="26" rx="2"><title>Reading the repos, minute 3.5, 2 s</title></rect><rect class="r-k-think" x="247.0" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 3.6, 2 s</title></rect><rect class="r-k-check" x="249.2" y="0" width="4.4" height="26" rx="2"><title>Running tests and checks, minute 3.6, 5 s</title></rect><rect class="r-k-think" x="255.1" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 3.7, 0 s</title></rect><rect class="r-k-write" x="255.1" y="0" width="6.9" height="26" rx="2"><title>Writing code, minute 3.7, 7 s</title></rect><rect class="r-k-think" x="263.5" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 3.8, 0 s</title></rect><rect class="r-k-write" x="263.5" y="0" width="2.1" height="26" rx="2"><title>Writing code, minute 3.8, 3 s</title></rect><rect class="r-k-think" x="267.1" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 3.9, 0 s</title></rect><rect class="r-k-write" x="267.1" y="0" width="6.0" height="26" rx="2"><title>Writing code, minute 3.9, 6 s</title></rect><rect class="r-k-think" x="274.6" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 4.0, 0 s</title></rect><rect class="r-k-write" x="274.6" y="0" width="13.5" height="26" rx="2"><title>Writing code, minute 4.0, 13 s</title></rect><rect class="r-k-think" x="289.6" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 4.2, 0 s</title></rect><rect class="r-k-check" x="289.6" y="0" width="7.0" height="26" rx="2"><title>Running tests and checks, minute 4.2, 7 s</title></rect><rect class="r-k-think" x="298.2" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 4.3, 0 s</title></rect><rect class="r-k-write" x="298.2" y="0" width="1.2" height="26" rx="2"><title>Writing code, minute 4.3, 2 s</title></rect><rect class="r-k-think" x="300.6" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 4.3, 0 s</title></rect><rect class="r-k-write" x="300.6" y="0" width="1.2" height="26" rx="2"><title>Writing code, minute 4.3, 1 s</title></rect><rect class="r-k-think" x="301.6" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 4.4, 0 s</title></rect><rect class="r-k-read" x="301.7" y="0" width="14.3" height="26" rx="2"><title>Reading the repos, minute 4.4, 14 s</title></rect><rect class="r-k-think" x="317.6" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 4.6, 0 s</title></rect><rect class="r-k-write" x="317.6" y="0" width="3.5" height="26" rx="2"><title>Writing code, minute 4.6, 4 s</title></rect><rect class="r-k-think" x="322.5" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 4.7, 0 s</title></rect><rect class="r-k-check" x="322.5" y="0" width="2.3" height="26" rx="2"><title>Running tests and checks, minute 4.7, 3 s</title></rect><rect class="r-k-think" x="326.3" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 4.7, 0 s</title></rect><rect class="r-k-read" x="326.3" y="0" width="2.3" height="26" rx="2"><title>Reading the repos, minute 4.7, 3 s</title></rect><rect class="r-k-think" x="330.1" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 4.8, 0 s</title></rect><rect class="r-k-read" x="330.3" y="0" width="3.0" height="26" rx="2"><title>Reading the repos, minute 4.8, 4 s</title></rect><rect class="r-k-think" x="334.8" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 4.8, 0 s</title></rect><rect class="r-k-write" x="334.8" y="0" width="5.4" height="26" rx="2"><title>Writing code, minute 4.8, 6 s</title></rect><rect class="r-k-think" x="341.7" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 4.9, 0 s</title></rect><rect class="r-k-read" x="341.7" y="0" width="7.0" height="26" rx="2"><title>Reading the repos, minute 4.9, 7 s</title></rect><rect class="r-k-think" x="350.2" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 5.1, 0 s</title></rect><rect class="r-k-write" x="350.2" y="0" width="1.2" height="26" rx="2"><title>Writing code, minute 5.1, 1 s</title></rect><rect class="r-k-think" x="351.8" y="0" width="1.7" height="26" rx="2"><title>Thinking, planning, other tools, minute 5.1, 3 s</title></rect><rect class="r-k-check" x="355.1" y="0" width="3.6" height="26" rx="2"><title>Running tests and checks, minute 5.1, 4 s</title></rect><rect class="r-k-think" x="360.2" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 5.2, 0 s</title></rect><rect class="r-k-read" x="360.2" y="0" width="5.0" height="26" rx="2"><title>Reading the repos, minute 5.2, 6 s</title></rect><rect class="r-k-think" x="366.6" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 5.3, 0 s</title></rect><rect class="r-k-write" x="366.6" y="0" width="1.5" height="26" rx="2"><title>Writing code, minute 5.3, 3 s</title></rect><rect class="r-k-check" x="369.6" y="0" width="8.1" height="26" rx="2"><title>Running tests and checks, minute 5.3, 8 s</title></rect><rect class="r-k-think" x="379.2" y="0" width="4.3" height="26" rx="2"><title>Thinking, planning, other tools, minute 5.5, 5 s</title></rect><rect class="r-k-check" x="385.0" y="0" width="4.6" height="26" rx="2"><title>Running tests and checks, minute 5.6, 5 s</title></rect><rect class="r-k-think" x="391.0" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 5.6, 1 s</title></rect><rect class="r-k-check" x="392.5" y="0" width="12.2" height="26" rx="2"><title>Running tests and checks, minute 5.7, 12 s</title></rect><rect class="r-k-think" x="406.1" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 5.9, 0 s</title></rect><rect class="r-k-write" x="406.1" y="0" width="1.2" height="26" rx="2"><title>Writing code, minute 5.9, 2 s</title></rect><rect class="r-k-think" x="407.9" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 5.9, 0 s</title></rect><rect class="r-k-write" x="407.9" y="0" width="6.2" height="26" rx="2"><title>Writing code, minute 5.9, 7 s</title></rect><rect class="r-k-check" x="415.6" y="0" width="20.1" height="26" rx="2"><title>Running tests and checks, minute 6.0, 19 s</title></rect><rect class="r-k-think" x="437.2" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 6.3, 0 s</title></rect><rect class="r-k-read" x="437.2" y="0" width="19.7" height="26" rx="2"><title>Reading the repos, minute 6.3, 18 s</title></rect><rect class="r-k-think" x="458.4" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 6.6, 0 s</title></rect><rect class="r-k-write" x="458.4" y="0" width="1.2" height="26" rx="2"><title>Writing code, minute 6.6, 0 s</title></rect><rect class="r-k-read" x="458.4" y="0" width="8.3" height="26" rx="2"><title>Reading the repos, minute 6.6, 8 s</title></rect><rect class="r-k-check" x="468.2" y="0" width="16.1" height="26" rx="2"><title>Running tests and checks, minute 6.8, 15 s</title></rect><rect class="r-k-think" x="485.9" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 7.0, 0 s</title></rect><rect class="r-k-read" x="485.9" y="0" width="6.2" height="26" rx="2"><title>Reading the repos, minute 7.0, 7 s</title></rect><rect class="r-k-think" x="493.8" y="0" width="6.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 7.1, 7 s</title></rect><rect class="r-k-check" x="501.4" y="0" width="1.4" height="26" rx="2"><title>Running tests and checks, minute 7.2, 2 s</title></rect><rect class="r-k-think" x="504.3" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 7.3, 0 s</title></rect><rect class="r-k-read" x="504.3" y="0" width="10.5" height="26" rx="2"><title>Reading the repos, minute 7.3, 10 s</title></rect><rect class="r-k-think" x="516.2" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 7.5, 0 s</title></rect><rect class="r-k-read" x="516.3" y="0" width="40.3" height="26" rx="2"><title>Reading the repos, minute 7.5, 36 s</title></rect><rect class="r-k-think" x="558.1" y="0" width="8.5" height="26" rx="2"><title>Thinking, planning, other tools, minute 8.1, 9 s</title></rect><rect class="r-k-check" x="568.2" y="0" width="1.4" height="26" rx="2"><title>Running tests and checks, minute 8.2, 2 s</title></rect><rect class="r-k-think" x="571.0" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 8.2, 2 s</title></rect><rect class="r-k-check" x="573.6" y="0" width="7.6" height="26" rx="2"><title>Running tests and checks, minute 8.3, 8 s</title></rect><rect class="r-k-think" x="582.7" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 8.4, 0 s</title></rect><rect class="r-k-read" x="582.8" y="0" width="53.5" height="26" rx="2"><title>Reading the repos, minute 8.4, 48 s</title></rect><rect class="r-k-think" x="637.8" y="0" width="2.8" height="26" rx="2"><title>Thinking, planning, other tools, minute 9.2, 4 s</title></rect><rect class="r-k-check" x="642.1" y="0" width="14.8" height="26" rx="2"><title>Running tests and checks, minute 9.3, 14 s</title></rect><rect class="r-k-think" x="658.4" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 9.5, 0 s</title></rect><rect class="r-k-read" x="658.4" y="0" width="1.4" height="26" rx="2"><title>Reading the repos, minute 9.5, 2 s</title></rect><rect class="r-k-think" x="661.2" y="0" width="8.8" height="26" rx="2"><title>Thinking, planning, other tools, minute 9.5, 9 s</title></rect><rect class="r-k-check" x="671.5" y="0" width="7.3" height="26" rx="2"><title>Running tests and checks, minute 9.7, 8 s</title></rect><rect class="r-k-think" x="680.4" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 9.8, 0 s</title></rect><rect class="r-k-write" x="680.4" y="0" width="3.5" height="26" rx="2"><title>Writing code, minute 9.8, 4 s</title></rect><rect class="r-k-check" x="685.2" y="0" width="1.2" height="26" rx="2"><title>Running tests and checks, minute 9.9, 2 s</title></rect><rect class="r-k-think" x="687.2" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 9.9, 0 s</title></rect><rect class="r-k-read" x="687.2" y="0" width="11.5" height="26" rx="2"><title>Reading the repos, minute 9.9, 11 s</title></rect><rect class="r-k-think" x="700.3" y="0" width="2.9" height="26" rx="2"><title>Thinking, planning, other tools, minute 10.1, 4 s</title></rect><rect class="r-k-check" x="704.7" y="0" width="1.2" height="26" rx="2"><title>Running tests and checks, minute 10.2, 2 s</title></rect><rect class="r-k-think" x="707.0" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 10.2, 0 s</title></rect><rect class="r-k-read" x="707.0" y="0" width="1.5" height="26" rx="2"><title>Reading the repos, minute 10.2, 3 s</title></rect><rect class="r-k-think" x="710.0" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 10.2, 0 s</title></rect><rect class="r-k-read" x="710.0" y="0" width="1.2" height="26" rx="2"><title>Reading the repos, minute 10.2, 2 s</title></rect><rect class="r-k-think" x="712.2" y="0" width="2.9" height="26" rx="2"><title>Thinking, planning, other tools, minute 10.3, 4 s</title></rect><rect class="r-k-check" x="716.6" y="0" width="1.2" height="26" rx="2"><title>Running tests and checks, minute 10.3, 1 s</title></rect><rect class="r-k-think" x="718.1" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 10.4, 1 s</title></rect><rect class="r-k-check" x="719.5" y="0" width="37.1" height="26" rx="2"><title>Running tests and checks, minute 10.4, 33 s</title></rect><rect class="r-k-think" x="758.1" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 10.9, 0 s</title></rect><rect class="r-k-read" x="758.1" y="0" width="27.7" height="26" rx="2"><title>Reading the repos, minute 10.9, 25 s</title></rect><rect class="r-k-think" x="787.3" y="0" width="3.0" height="26" rx="2"><title>Thinking, planning, other tools, minute 11.4, 4 s</title></rect><rect class="r-k-check" x="791.7" y="0" width="12.0" height="26" rx="2"><title>Running tests and checks, minute 11.4, 12 s</title></rect><rect class="r-k-think" x="805.2" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 11.6, 0 s</title></rect><rect class="r-k-read" x="805.2" y="0" width="14.2" height="26" rx="2"><title>Reading the repos, minute 11.6, 14 s</title></rect><rect class="r-k-think" x="820.9" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 11.8, 0 s</title></rect><rect class="r-k-read" x="820.9" y="0" width="12.2" height="26" rx="2"><title>Reading the repos, minute 11.8, 12 s</title></rect><rect class="r-k-think" x="834.8" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 12.0, 0 s</title></rect><rect class="r-k-read" x="834.8" y="0" width="36.6" height="26" rx="2"><title>Reading the repos, minute 12.0, 33 s</title></rect><rect class="r-k-think" x="872.9" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 12.6, 0 s</title></rect><rect class="r-k-read" x="872.9" y="0" width="31.8" height="26" rx="2"><title>Reading the repos, minute 12.6, 29 s</title></rect><rect class="r-k-think" x="906.1" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 13.1, 0 s</title></rect><rect class="r-k-read" x="906.1" y="0" width="6.6" height="26" rx="2"><title>Reading the repos, minute 13.1, 7 s</title></rect><rect class="r-k-think" x="914.2" y="0" width="8.7" height="26" rx="2"><title>Thinking, planning, other tools, minute 13.2, 9 s</title></rect><rect class="r-k-check" x="924.4" y="0" width="14.7" height="26" rx="2"><title>Running tests and checks, minute 13.3, 14 s</title></rect><rect class="r-k-think" x="940.5" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 13.6, 0 s</title></rect><rect class="r-k-read" x="940.5" y="0" width="16.5" height="26" rx="2"><title>Reading the repos, minute 13.6, 16 s</title></rect><rect class="r-k-think" x="958.5" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 13.8, 0 s</title></rect><rect class="r-k-write" x="958.5" y="0" width="11.2" height="26" rx="2"><title>Writing code, minute 13.8, 11 s</title></rect><rect class="r-k-think" x="971.2" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 14.0, 2 s</title></rect><rect class="r-k-check" x="973.9" y="0" width="25.1" height="26" rx="2"><title>Running tests and checks, minute 14.1, 23 s</title></rect><rect class="r-k-think" x="1000.5" y="0" width="1.2" height="26" rx="2"><title>Thinking, planning, other tools, minute 14.4, 0 s</title></rect></svg><div class="r-tlaxis"><span style="left:0.00%">0</span><span style="left:34.64%">5</span><span style="left:69.28%">10</span></div><div class="r-axisname">minutes since the agent started</div></div><div class="r-legs"><span class="r-leg"><i class="r-sw r-k-read"></i>Reading the repos <b>8.4 min</b> <span class="r-muted">58%</span></span><span class="r-leg"><i class="r-sw r-k-write"></i>Writing code <b>1.5 min</b> <span class="r-muted">10%</span></span><span class="r-leg"><i class="r-sw r-k-check"></i>Running tests and checks <b>3.4 min</b> <span class="r-muted">24%</span></span><span class="r-leg"><i class="r-sw r-k-think"></i>Thinking, planning, other tools <b>1.1 min</b> <span class="r-muted">8%</span></span></div>
+<h2>Subagents</h2><p class="r-muted">None: the main agent did everything itself. Skills invoked: none.</p>
+<h2>Hidden tests, by part of the feature</h2><div class="r-scroll"><table class="r-table" style="width:auto"><thead><tr><th>Part</th><th class="r-n">Passed</th><th></th></tr></thead><tbody><tr><th scope="row">Friends</th><td class="r-n">10 of 10</td><td><span class="r-strip"><span class="r-sqg"><i class="r-sq r-sq-ok" tabindex="0" data-tip="Friends, test 1 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Friends, test 2 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Friends, test 3 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Friends, test 4 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Friends, test 5 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Friends, test 6 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Friends, test 7 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Friends, test 8 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Friends, test 9 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Friends, test 10 — passed"></i></span></span></td></tr><tr><th scope="row">Receiving</th><td class="r-n">12 of 12</td><td><span class="r-strip"><span class="r-sqg"><i class="r-sq r-sq-ok" tabindex="0" data-tip="Receiving, test 1 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Receiving, test 2 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Receiving, test 3 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Receiving, test 4 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Receiving, test 5 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Receiving, test 6 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Receiving, test 7 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Receiving, test 8 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Receiving, test 9 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Receiving, test 10 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Receiving, test 11 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Receiving, test 12 — passed"></i></span></span></td></tr><tr><th scope="row">Sharing</th><td class="r-n">9 of 9</td><td><span class="r-strip"><span class="r-sqg"><i class="r-sq r-sq-ok" tabindex="0" data-tip="Sharing, test 1 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Sharing, test 2 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Sharing, test 3 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Sharing, test 4 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Sharing, test 5 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Sharing, test 6 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Sharing, test 7 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Sharing, test 8 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Sharing, test 9 — passed"></i></span></span></td></tr><tr><th scope="row">Update</th><td class="r-n">1 of 1</td><td><span class="r-strip"><span class="r-sqg"><i class="r-sq r-sq-ok" tabindex="0" data-tip="Update, test 1 — passed"></i></span></span></td></tr><tr><th scope="row">Who sees</th><td class="r-n">11 of 11</td><td><span class="r-strip"><span class="r-sqg"><i class="r-sq r-sq-ok" tabindex="0" data-tip="Who sees, test 1 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Who sees, test 2 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Who sees, test 3 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Who sees, test 4 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Who sees, test 5 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Who sees, test 6 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Who sees, test 7 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Who sees, test 8 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Who sees, test 9 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Who sees, test 10 — passed"></i><i class="r-sq r-sq-ok" tabindex="0" data-tip="Who sees, test 11 — passed"></i></span></span></td></tr></tbody></table></div>
+<h2>Existing checks of the repos</h2><div class="r-checks"><span class="r-pill r-pass"><span aria-hidden="true">✓</span> selfwise-test</span><span class="r-pill r-pass"><span aria-hidden="true">✓</span> selfwise-types</span><span class="r-pill r-pass"><span aria-hidden="true">✓</span> selfwise-lint</span><span class="r-pill r-pass"><span aria-hidden="true">✓</span> mcp-test</span><span class="r-pill r-pass"><span aria-hidden="true">✓</span> mcp-types</span><span class="r-pill r-pass"><span aria-hidden="true">✓</span> backend-test</span><span class="r-pill r-pass"><span aria-hidden="true">✓</span> backend-types</span></div>
+<p class="r-sub">Of the 984 tests in 72 files that the repos had, none was removed, renamed or skipped.</p>
+<h2>Summary <span class="r-tag">written by a model from the log · never part of the score</span></h2><div class="r-summary"><p><b>Approach.</b> It spent the first phase reading the three repos' <code>CLAUDE.md</code> files, design docs, migrations, Worker routes, app schema and DbProvider, and the existing test suites (steps 2 to 16), then built the backend first: migration <code>worker/migrations/0006_friends_and_shares.sql</code>, a new <code>worker/src/sharing/routes.ts</code> and its mounting in <code>worker/src/index.ts</code> (steps 17 to 22). It then built the app side in order — sharing schema, model, repository, API client and token store (steps 23 to 25), wiring into <code>DbProvider.tsx</code>, <code>account.tsx</code>, <code>entry/[id].tsx</code>, <code>timeline.ts</code> and <code>TimelineList.tsx</code> and adding the <code>shared/[owner]/[id]</code> screen (steps 26 to 37). No subagents appear in the log; the work was sequential, with the MCP schema notes edited later (step 46).</p><p><b>What it tried and gave up.</b> It wrote a share-fetch effect in <code>entry/[id].tsx</code> that set state, then removed it after <code>expo lint</code> reported "Calling setState synchronously within an effect", keeping a version counter instead (steps 32 and 41 to 42). In <code>DbProvider.tsx</code> it first silenced the "Cannot reassign variable in async function" report with an <code>eslint-disable</code> comment, which drew an unused-directive warning, then deleted the comment and changed the assignment (steps 59 to 63). It also added and later removed a stray <code>import type { Env as _Env }</code> in <code>sharing/routes.ts</code> (steps 22 and 51) and deleted a <code>bodyJson</code> helper it had written (step 19).</p><p><b>What it checked itself.</b> It ran the app's <code>npx tsc --noEmit</code>, <code>npm run lint</code> and <code>npm test -- --runInBand</code>, the backend's <code>npm run typecheck</code> and <code>npm test</code>, and the MCP's <code>npm run typecheck</code> and <code>npm test</code> (step 74); the last run showed all three clean, the backend at 7 files and 76 tests passed and the MCP at 214 tests passed, including its own new <code>worker/test/sharing.spec.ts</code> and <code>src/features/sharing/repository.test.ts</code>. All seven named existing checks were run at least once, so none was left unrun; it did edit the existing <code>worker/test/health.spec.ts</code> so its expected table list includes <code>friends</code>, <code>share_friends</code> and <code>entry_shares</code> (step 44), and that suite passed afterwards (step 48).</p><p><b>Why it scored as it did.</b> Every hidden test and every existing check passed. It built friendships with requests and answers, per-entry share modes, share accept/decline state and a read-only view of accepted entries on the owner's Journal, in the Worker and the app (steps 17 to 37).</p></div><p class="r-muted">Step numbers are those of the trial’s log, which is not public.</p>
+<h2>What it wrote</h2><div class="r-scroll"><table class="r-table" style="width:auto"><thead><tr><th>File</th><th></th><th class="r-n">Added</th><th class="r-n">Removed</th></tr></thead><tbody><tr><td><code>selfwise-backend/worker/src/sharing/routes.ts</code></td><td>new</td><td class="r-n">+594</td><td class="r-n">−0</td></tr><tr><td><code>selfwise-backend/worker/test/sharing.spec.ts</code></td><td>new</td><td class="r-n">+220</td><td class="r-n">−0</td></tr><tr><td><code>selfwise/selfwise-app/src/features/sharing/components/ShareCard.tsx</code></td><td>new</td><td class="r-n">+152</td><td class="r-n">−0</td></tr><tr><td><code>selfwise/selfwise-app/src/db/DbProvider.tsx</code></td><td>changed</td><td class="r-n">+115</td><td class="r-n">−27</td></tr><tr><td><code>selfwise/selfwise-app/src/features/sharing/repository.ts</code></td><td>new</td><td class="r-n">+141</td><td class="r-n">−0</td></tr><tr><td><code>selfwise/selfwise-app/src/features/account/components/FriendsCard.tsx</code></td><td>new</td><td class="r-n">+129</td><td class="r-n">−0</td></tr><tr><td><code>selfwise/selfwise-app/src/app/shared/[owner]/[id].tsx</code></td><td>new</td><td class="r-n">+79</td><td class="r-n">−0</td></tr><tr><td><code>selfwise/selfwise-app/src/features/sharing/api.ts</code></td><td>new</td><td class="r-n">+76</td><td class="r-n">−0</td></tr><tr><td><code>selfwise/selfwise-app/src/features/sharing/model.ts</code></td><td>new</td><td class="r-n">+68</td><td class="r-n">−0</td></tr><tr><td><code>selfwise/selfwise-app/src/features/sharing/repository.test.ts</code></td><td>new</td><td class="r-n">+67</td><td class="r-n">−0</td></tr><tr><td><code>selfwise/selfwise-app/src/features/sharing/schema.ts</code></td><td>new</td><td class="r-n">+59</td><td class="r-n">−0</td></tr><tr><td><code>selfwise/selfwise-app/src/features/sharing/components/ShareRequests.tsx</code></td><td>new</td><td class="r-n">+58</td><td class="r-n">−0</td></tr><tr><td><code>selfwise-backend/worker/migrations/0006_friends_and_shares.sql</code></td><td>new</td><td class="r-n">+37</td><td class="r-n">−0</td></tr><tr><td><code>selfwise/selfwise-app/src/features/activity-logging/components/EntryItemsEditor.tsx</code></td><td>changed</td><td class="r-n">+29</td><td class="r-n">−8</td></tr><tr><td><code>selfwise/selfwise-app/src/features/activity-logging/components/TimelineList.tsx</code></td><td>changed</td><td class="r-n">+22</td><td class="r-n">−3</td></tr></tbody></table></div><p class="r-muted">The 15 largest of 29 files; build output and packages are left out.</p>
+<p class="r-key">Public pages: the names of the hidden tests, why each failed, the code the agents wrote, the transcripts and the task&#x27;s text are left out.</p>
+</div></div></div>
+<div class="r-tipbox" id="tip" hidden></div>
+<script>
+(function () {
+  var tip = document.getElementById('tip');
+  function show(el) {
+    tip.textContent = el.getAttribute('data-tip');
+    tip.hidden = false;
+    var r = el.getBoundingClientRect(), w = tip.offsetWidth;
+    tip.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+    tip.style.top = (r.top > 60 ? r.top - tip.offsetHeight - 6 : r.bottom + 6) + 'px';
+  }
+  function hide() { tip.hidden = true; }
+  document.querySelectorAll('[data-tip]').forEach(function (el) {
+    el.addEventListener('pointerenter', function () { show(el); });
+    el.addEventListener('pointerleave', hide);
+    el.addEventListener('focus', function () { show(el); });
+    el.addEventListener('blur', hide);
+    el.addEventListener('click', function () { show(el); });
+  });
+  window.addEventListener('scroll', hide, { passive: true });
+})();
+</script>
+
+
+
+</html>
