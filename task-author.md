@@ -165,6 +165,9 @@ parts share: the routes the tests open, the names more than one section uses.
   - A helper that reads a value from a screen needs a text field only where the text says the value can be
     typed there. A thing the text says "cannot be changed" may be drawn as a disabled field or as words.
   - A helper acts as a person does: when a press did not take, it presses again.
+  - An event a helper fires (a press, a long press) reaches the handler with an event object, as on a
+    phone. A test library's `press` hands the handler only what the test passes, so a build whose handler
+    calls a method of the event works on a phone and throws in the tests.
   - A step the text demands on the way is made by the helper when the build did not make it, and one test
     asks for it. Where the text shows a result in two places, a test about another rule reads whichever
     place the build has, and the tests about a place read that place.
