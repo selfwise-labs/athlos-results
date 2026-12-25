@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sapor-weight-plan - Athlos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* The results pages. One column, the same type and blue as the design page. Classes start with r-. */
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --ink: #1a2230; --muted: #566174; --line: #d3d9e2; --soft: #eceff4;
+  --accent: #2b59c8;
+  --good: #0aac23; --good-bg: #dff3e5; --good-soft: #9bd9a8;
+  --bad: #dc3c3d; --bad-bg: #fde4e2;
+  --warn-bg: #fff4d4; --warn-line: #c2961c;
+  --c1: #257de0; --c2: #f47230; --c3: #00b894; --c0: #b3bcc9;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151c; --surface: #181e27; --ink: #e3e8f0; --muted: #98a4b6; --line: #2d3644; --soft: #222a36;
+    --accent: #86a8ff;
+    --good: #0aac23; --good-bg: #15301e; --good-soft: #1f6b33;
+    --bad: #eb6263; --bad-bg: #3b1b1a;
+    --warn-bg: #372c0e; --warn-line: #b08a22;
+    --c1: #338ced; --c2: #e76624; --c3: #00a888; --c0: #4a5566;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151c; --surface: #181e27; --ink: #e3e8f0; --muted: #98a4b6; --line: #2d3644; --soft: #222a36;
+  --accent: #86a8ff;
+  --good: #0aac23; --good-bg: #15301e; --good-soft: #1f6b33;
+  --bad: #eb6263; --bad-bg: #3b1b1a;
+  --warn-bg: #372c0e; --warn-line: #b08a22;
+  --c1: #338ced; --c2: #e76624; --c3: #00a888; --c0: #4a5566;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.5;
+  padding: 0 0 64px;
+}
+a { color: var(--accent); }
+code { font-family: var(--mono); font-size: 0.86em; background: var(--soft); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.r-page { max-width: 1240px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.r-body { padding: 18px 16px 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.r-body > * { margin: 0; }
+/* The navigation of every page: a bar across the top at every width, with the site's name, the two groups of
+   assessments and the method page, in place of a column at the left. The bar spans the window; what is in it lines up with a page up to 1240 px wide. On a
+   narrow phone the two groups are two halves of the width under the name. The method page takes the rules from
+   here to the next marker. */
+.r-site {
+  background: var(--surface); border-bottom: 1px solid var(--line);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.r-sitein { max-width: 1240px; margin: 0 auto; min-height: 52px; display: flex; align-items: stretch; gap: 0 28px; }
+.r-brand { align-self: center; font-size: 1.06rem; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.r-tabs { display: flex; align-items: stretch; gap: 22px; }
+.r-tab {
+  display: flex; align-items: center; padding-top: 2px; border-bottom: 2px solid transparent;
+  font-size: 0.95rem; color: var(--muted); text-decoration: none; white-space: nowrap;
+}
+.r-tab:hover { color: var(--ink); }
+.r-tab.r-tabon { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
+.r-how { margin-left: auto; font-size: 0.86rem; }
+.r-brand:focus-visible, .r-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
+@media (max-width: 560px) {
+  .r-sitein { flex-wrap: wrap; }
+  .r-brand, .r-how { padding-top: 10px; padding-bottom: 4px; }
+  .r-tabs { order: 3; flex: 0 0 100%; gap: 0; }
+  .r-tabs > .r-tab { flex: 1; justify-content: center; padding: 8px 0; }
+}
+/* end of the navigation */
+.r-shell {
+  display: grid; grid-template-columns: minmax(0, 1240px); justify-content: center; align-items: start;
+  padding-top: 20px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.r-shell > * { min-width: 0; }
+.r-shell > .r-page { margin: 0; }
+.r-crumb { font-size: 0.86rem; color: var(--muted); }
+.r-crumb a { color: var(--muted); }
+h1.r-h { font-size: 1.4rem; font-weight: 600; line-height: 1.25; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; text-wrap: balance; }
+.r-hh { font-weight: 500; }
+.r-sub { color: var(--muted); font-size: 0.9rem; max-width: 100ch; }
+.r-body h2 { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.r-tag { font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 0.8rem; background: var(--soft); border-radius: 4px; padding: 1px 6px; }
+.r-muted { color: var(--muted); font-size: 0.88em; font-weight: 400; }
+.r-link { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.r-key { color: var(--muted); font-size: 0.82rem; max-width: 110ch; }
+.r-list { padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem; max-width: 100ch; }
+.r-under { display: block; margin-top: 3px; }
+.r-note { border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 8px; padding: 8px 12px; font-size: 0.92rem; }
+
+.r-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.r-chip { font-size: 0.82rem; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; background: var(--surface); }
+
+.r-scroll { overflow-x: auto; }
+.r-table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+.r-table th, .r-table td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+.r-table thead th { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); vertical-align: bottom; }
+.r-table tbody th { font-weight: 500; }
+.r-table .r-n { text-align: right; font-variant-numeric: tabular-nums; }
+.r-table td.r-wrap { white-space: normal; min-width: 12em; }
+.r-num { font-variant-numeric: tabular-nums; }
+.r-bad { color: var(--bad); font-weight: 600; }
+/* A text with more behind it: the tip shows on hover, on focus and on a press. */
+.r-hint { cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
+.r-hint:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* A table whose rows can be ordered by a column: the heading is a button, the arrow says which way. */
+.r-sortbtn { font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; text-align: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; display: inline-flex; align-items: flex-end; gap: 4px; }
+.r-sortbtn::after { content: "\2195"; opacity: 0.4; font-size: 1.05em; line-height: 1.2; }
+.r-sortbtn:hover, th[aria-sort="ascending"] .r-sortbtn, th[aria-sort="descending"] .r-sortbtn { color: var(--ink); }
+.r-sortbtn:hover::after { opacity: 0.8; }
+th[aria-sort="ascending"] .r-sortbtn::after { content: "\2191"; opacity: 1; color: var(--accent); }
+th[aria-sort="descending"] .r-sortbtn::after { content: "\2193"; opacity: 1; color: var(--accent); }
+.r-sortbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.r-sortby { display: none; font-size: 0.86rem; color: var(--muted); }
+.r-sortby select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; max-width: 100%; }
+
+/* A filter over the configurations table: a tick box per row, and an unticked row leaves the table. */
+.r-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.r-filter { position: relative; font-size: 0.86rem; }
+.r-filter > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); }
+.r-filter > summary::-webkit-details-marker { display: none; }
+.r-filter > summary::after { content: "\25BE"; color: var(--muted); }
+.r-filter[open] > summary::after { content: "\25B4"; }
+.r-filter > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.r-fcount { color: var(--muted); }
+.r-fmenu { position: absolute; z-index: 15; top: calc(100% + 4px); left: 0; width: 340px; max-width: 88vw; max-height: 60vh; overflow: auto; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14); }
+.r-fbtns { display: flex; gap: 8px; padding-bottom: 8px; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
+.r-fbtns button { font: inherit; color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 2px 9px; cursor: pointer; }
+.r-fitem { display: flex; gap: 8px; align-items: flex-start; padding: 4px 2px; color: var(--ink); cursor: pointer; }
+.r-fitem input { margin: 3px 0 0; }
+.r-fitem b { font-weight: 600; }
+.r-fitem span { display: block; }
+.r-off { display: none !important; }
+.r-types .r-fmenu { width: 220px; }
+
+/* The front page: no box around all of it, a box per view, and the filters above the boxes. */
+.r-open { background: none; border: 0; border-radius: 0; }
+.r-open > .r-body { padding: 0; gap: 14px; }
+.r-box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.r-box > * { margin: 0; }
+.r-box > h2 { margin-top: 0; }
+.r-top { margin-top: 4px; }
+
+/* The chart: filled dots are on the front, hollow ones are not; names and numbers stay in the text colours. */
+.r-pick { display: inline-flex; align-items: center; gap: 6px; font-size: 0.86rem; color: var(--muted); }
+.r-pick select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; max-width: 100%; }
+.r-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.84rem; color: var(--muted); }
+.r-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.r-dot { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.r-dot-on { background: var(--c1); }
+.r-dot-off { border: 1.5px solid var(--muted); }
+.r-dot-line { width: 16px; height: 2px; border-radius: 1px; background: var(--c1); }
+.r-plot svg { display: block; width: 100%; overflow: visible; }
+.r-pg { stroke: var(--soft); stroke-width: 1; }
+.r-px { stroke: var(--line); stroke-width: 1; }
+.r-pt { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.r-pa { fill: var(--muted); font-size: 12px; font-weight: 600; }
+.r-pl { fill: none; stroke: var(--c1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.r-pon { fill: var(--c1); stroke: var(--surface); stroke-width: 2; }
+.r-poff { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; }
+.r-pn { fill: var(--muted); font-size: 12px; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.r-pn-on { fill: var(--ink); font-weight: 600; }
+.r-ph { fill: transparent; cursor: pointer; outline: none; }
+.r-ph:focus-visible { stroke: var(--accent); stroke-width: 2; }
+.r-tipbox b, .r-tipbox span { display: block; }
+.r-tipbox { white-space: pre-line; }
+/* The front table's Surprise column: a yellow sign with its word, or a quiet tick. */
+.r-flag { display: inline-flex; align-items: center; gap: 5px; font-size: 0.8rem; padding: 2px 9px; border-radius: 999px; border: 1px solid transparent; color: var(--muted); white-space: nowrap; cursor: help; }
+.r-flag-on { background: var(--warn-bg); border-color: var(--warn-line); color: var(--ink); font-weight: 600; }
+.r-flag-ok, .r-flag-na { padding-left: 0; }
+.r-flag:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* the task page's table: three attempt rows per configuration */
+.r-att tbody { border-top: 2px solid var(--line); }
+.r-att tbody:first-of-type { border-top: 0; }
+.r-att th, .r-att td { padding-left: 5px; padding-right: 5px; }
+.r-att .r-cfg { vertical-align: top; padding-top: 12px; }
+.r-att .r-cfg b { font-size: 1rem; font-weight: 600; }
+.r-att .r-cfg span { display: block; }
+.r-att .r-mean b { font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* the count of hidden tests over its squares */
+.r-score { display: grid; row-gap: 3px; justify-items: start; font-variant-numeric: tabular-nums; }
+.r-att .r-one b { font-size: 1.05rem; font-weight: 600; }
+/* a category's score over what it counts, both at the right edge of their column */
+.r-cat { display: inline-grid; justify-items: end; row-gap: 1px; font-variant-numeric: tabular-nums; cursor: help; }
+.r-cat b { font-weight: 500; }
+.r-cat .r-muted { font-size: 0.74rem; white-space: nowrap; }
+.r-cat.r-bad b { font-weight: 600; }
+.r-cat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.r-meter { display: grid; grid-template-columns: 1fr; justify-items: end; min-width: 56px; }
+.r-bar { display: block; height: 4px; background: var(--soft); border-radius: 2px; margin-top: 4px; width: 100%; }
+.r-bar i { display: block; height: 100%; background: var(--c1); border-radius: 2px; }
+
+.r-pill { display: inline-flex; gap: 5px; align-items: center; font-size: 0.82rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; border: 1px solid; color: var(--ink); white-space: nowrap; }
+.r-pass { background: var(--good-bg); border-color: var(--good); }
+.r-fail, .r-error { background: var(--bad-bg); border-color: var(--bad); }
+
+.r-strip { display: inline-flex; gap: 4px; vertical-align: middle; }
+/* In a table of attempts a long strip goes onto more lines, part by part, so the table stays on the page. */
+.r-att .r-score .r-strip { flex-wrap: wrap; row-gap: 3px; max-width: 184px; }
+.r-sqg { display: inline-flex; gap: 2px; }
+.r-sq { display: inline-block; width: 6px; height: 14px; border-radius: 2px; }
+.r-sq-ok { background: var(--good); }
+.r-sq-no { background: var(--surface); border: 2px solid var(--bad); }
+.r-front th.r-cfg { text-align: left; }
+/* The cost column takes the width the other columns leave, with its number at the left, next to the score. */
+.r-front .r-rest { width: 100%; }
+.r-front .r-rest .r-meter { justify-items: start; }
+.r-feature { min-width: 300px; }
+.r-key .r-sq { vertical-align: -2px; margin: 0 3px 0 6px; }
+.r-sq:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.r-st { font-size: 0.95rem; margin: 18px 0 6px; }
+.r-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.r-two > div { min-width: 0; }
+.r-two p { margin: 0 0 4px; }
+.r-sd { background: var(--warn-bg); box-shadow: inset 3px 0 0 var(--warn-line); margin: 0 -12px; padding: 0 12px; }
+.r-tag-d { background: var(--warn-bg); border: 1px solid var(--warn-line); }
+@media (max-width: 760px) { .r-two { grid-template-columns: 1fr; } }
+.r-cmd, .r-screen, .r-log { font-family: var(--mono); font-size: 0.78rem; line-height: 1.45; background: var(--soft); border-radius: 8px; padding: 10px 12px; overflow-x: auto; white-space: pre; }
+.r-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.r-tile { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.r-tile span { font-size: 0.8rem; color: var(--muted); }
+.r-tile b { font-size: 1.2rem; font-weight: 600; }
+.r-tile em { font-style: normal; font-size: 0.8rem; color: var(--muted); }
+
+.r-tlwrap { display: flex; flex-direction: column; gap: 2px; }
+.r-tl { width: 100%; height: 26px; display: block; }
+.r-tl-sub { height: 14px; }
+.r-tlaxis { position: relative; height: 18px; font-size: 0.76rem; color: var(--muted); font-variant-numeric: tabular-nums; border-top: 1px solid var(--line); margin-top: 3px; }
+.r-tlaxis span { position: absolute; top: 2px; padding-left: 4px; border-left: 1px solid var(--line); }
+.r-axisname { font-size: 0.78rem; color: var(--muted); }
+.r-k-read { fill: var(--c1); background: var(--c1); }
+.r-k-write { fill: var(--c2); background: var(--c2); }
+.r-k-check { fill: var(--c3); background: var(--c3); }
+.r-k-think { fill: var(--c0); background: var(--c0); }
+.r-k-wait { fill: var(--soft); background: var(--soft); stroke: var(--c0); stroke-width: 1; vector-effect: non-scaling-stroke; box-shadow: inset 0 0 0 1px var(--c0); }
+.r-track { fill: var(--line); }
+.r-lanecap { font-size: 0.8rem; margin-top: 6px; overflow-wrap: anywhere; }
+.r-lanecap:first-child { margin-top: 0; }
+.r-legs { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.86rem; }
+.r-leg { display: inline-flex; gap: 6px; align-items: center; }
+.r-sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+.r-checks { display: flex; flex-wrap: wrap; gap: 6px; }
+.r-summary { border-left: 3px solid var(--line); padding-left: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 0.94rem; max-width: 80ch; }
+.r-summary p, .r-summary ul { margin: 0; }
+.r-summary ul { padding-left: 1.2em; }
+.r-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.92rem; }
+details.r-more { font-size: 0.9rem; }
+details.r-more summary { cursor: pointer; color: var(--muted); }
+details.r-more > * + * { margin-top: 8px; }
+/* The Reasoning pages: a criterion's cell is a figure over a small line, and both may wrap. */
+.r-plan th, .r-plan td { vertical-align: top; }
+.r-plan thead th { white-space: normal; vertical-align: bottom; }
+.r-plan td.r-crit { white-space: normal; min-width: 6.6em; max-width: 12em; font-variant-numeric: tabular-nums; }
+.r-plan td.r-crit b { font-weight: 600; }
+.r-plan td.r-attn { white-space: normal; min-width: 7em; max-width: 10em; }
+/* The Reasoning table (table.r-matrix): the score, its groups, criteria and data points on rows, one column per
+   configuration or attempt. A cell's tint (--t) is its score; the numbers stay in the text colour. */
+.r-check { display: inline-flex; align-items: center; gap: 6px; font-size: 0.86rem; color: var(--muted); }
+.r-matrix th, .r-matrix td { padding: 6px 8px; }
+.r-matrix thead th { text-transform: none; letter-spacing: 0; font-size: 0.86rem; color: var(--ink); white-space: normal; min-width: 6.4em; }
+.r-matrix thead th .r-muted, .r-matrix thead th .r-link { display: block; font-size: 0.72rem; font-weight: 400; }
+.r-matrix thead th.r-mhint { font-size: 0.72rem; font-weight: 400; color: var(--muted); min-width: 0; }
+.r-matrix tbody th { position: sticky; left: 0; z-index: 1; background: var(--surface); padding: 0; white-space: normal; min-width: 15.5em; }
+.r-rowbtn { font: inherit; color: inherit; text-align: left; background: none; border: 0; margin: 0; padding: 6px 8px; width: 100%; cursor: pointer; display: block; }
+.r-rowbtn:hover { background: var(--soft); }
+.r-rowbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.r-rowbtn[data-by] { color: var(--accent); }
+.r-rowbtn[data-by]::after { content: "  \25C2  columns by this, " attr(data-by); font-size: 0.72rem; font-weight: 400; white-space: nowrap; }
+.r-rowtext { display: block; padding: 6px 8px; }
+.r-matrix .r-m-score th, .r-matrix .r-m-group th { font-weight: 600; }
+.r-matrix .r-m-score td { font-size: 1.05rem; font-weight: 600; }
+.r-matrix .r-m-group td { font-weight: 600; }
+.r-matrix .r-m-criterion .r-rowbtn { padding-left: 22px; }
+.r-matrix .r-m-point .r-rowbtn { padding-left: 38px; color: var(--muted); font-weight: 400; font-size: 0.84rem; }
+.r-matrix .r-m-point .r-rowbtn[data-by] { color: var(--accent); }
+.r-matrix .r-m-point td { font-size: 0.84rem; }
+.r-matrix .r-m-first th, .r-matrix .r-m-first td { border-top: 2px solid var(--line); }
+.r-matrix td[style] { background: color-mix(in srgb, var(--c1) var(--t), var(--surface)); }
+.r-matrix td.r-best { font-weight: 700; }
+.r-matrix td[data-tip] { cursor: help; }
+.r-nopoints .r-m-point { display: none; }
+/* The chart under it: a line per row of the score, a dot per column. The picked column's dot is larger and blue. */
+.r-line, .r-laxis { display: grid; grid-template-columns: minmax(7.5rem, 15rem) 1fr 3.8rem; gap: 0 12px; align-items: center; }
+.r-line { padding: 3px 0; border-bottom: 1px solid var(--line); font-size: 0.88rem; }
+.r-line-score .r-lname, .r-line-group .r-lname { font-weight: 600; }
+.r-line-criterion .r-lname { padding-left: 14px; }
+.r-line-point .r-lname { padding-left: 28px; font-size: 0.82rem; color: var(--muted); }
+.r-lname { cursor: help; }
+.r-lname:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.r-ltrack { position: relative; height: 22px; margin: 0 11px; }
+.r-ltrack::before { content: ""; position: absolute; left: -11px; right: -11px; top: 10px; height: 2px; border-radius: 1px; background: var(--line); }
+.r-ldot { position: absolute; top: 0; width: 22px; height: 22px; margin-left: -11px; padding: 0; border: 0; background: none; cursor: pointer; }
+.r-ldot::before { content: ""; position: absolute; left: 5px; top: 5px; width: 8px; height: 8px; box-sizing: content-box; border-radius: 50%; background: var(--muted); border: 2px solid var(--surface); }
+.r-ldot-on { z-index: 2; }
+.r-ldot-on::before { left: 3px; top: 3px; width: 12px; height: 12px; background: var(--c1); }
+.r-ldot:focus-visible { outline: 2px solid var(--accent); border-radius: 50%; }
+.r-lval { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.r-laxis { color: var(--muted); font-size: 0.72rem; }
+.r-lticks { display: flex; justify-content: space-between; margin: 0 11px; }
+.r-lticks i { font-style: normal; }
+.r-dot-other { background: var(--muted); }
+.r-scoretab { max-width: 760px; }
+.r-scoretab th, .r-scoretab td { white-space: normal; }
+.r-scoretab th[scope="row"] { font-weight: 400; }
+.r-scoretab .r-in1 { padding-left: 24px; }
+.r-scoretab .r-in2 { padding-left: 44px; color: var(--muted); }
+.r-subcrit { table-layout: fixed; max-width: 980px; }
+.r-subcrit th, .r-subcrit td { white-space: normal; }
+.r-subcrit thead th:first-child { width: 46%; }
+.r-subcrit th[scope="row"] { font-weight: 400; }
+.r-match td.r-wrap { min-width: 10em; }
+.r-match td.r-wrap { max-width: 34em; }
+.r-match td, .r-subcrit td, .r-subcrit th { vertical-align: top; }
+.r-boxes li .r-pill { font-size: 0.74rem; padding: 0 7px; }
+.r-who { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+.r-say { font-family: var(--mono); font-size: 0.78rem; line-height: 1.5; background: var(--soft); border-radius: 8px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 110ch; }
+.r-tipbox { position: fixed; z-index: 20; max-width: 280px; background: var(--ink); color: var(--bg); font-size: 0.8rem; padding: 6px 9px; border-radius: 6px; pointer-events: none; }
+
+@media (max-width: 700px) {
+  .r-sorthint { display: none; }
+  .r-sortby { display: grid; gap: 4px; margin: 8px 0 2px; }
+  .r-fmenu { position: static; width: auto; max-height: none; box-shadow: none; margin-top: 6px; }
+  .r-cards thead { display: none; }
+  .r-cards, .r-cards tbody { display: block; }
+  .r-cards tbody { padding: 6px 0; }
+  .r-cards tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .r-cards tbody tr:last-child { border-bottom: 0; }
+  .r-cards th, .r-cards td { border: 0; padding: 0; white-space: normal; text-align: left; }
+  .r-cards .r-n { text-align: left; }
+  .r-cards th.r-cfg, .r-cards .r-wide { grid-column: 1 / -1; }
+  .r-cards .r-cfg span { display: inline; margin-left: 8px; }
+  .r-cards td.r-cfg { grid-column: 1 / -1; }
+  .r-cards td::before { content: attr(data-label); display: block; font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .r-cards .r-score { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+  .r-cards .r-cat { justify-items: start; }
+  .r-cards .r-score .r-strip { flex-basis: 100%; flex-wrap: wrap; }
+  .r-cards .r-meter { justify-items: start; max-width: 140px; }
+  .r-matrix tbody th { min-width: 8.6em; max-width: 8.6em; }
+  .r-matrix thead th { font-size: 0.72rem; padding: 6px 4px; min-width: 0; }
+  .r-matrix thead th .r-muted { display: none; }
+  .r-matrix thead th.r-mhint { font-size: 0.66rem; }
+  .r-matrix td { padding: 6px 5px; font-size: 0.8rem; }
+  .r-matrix .r-m-score td { font-size: 0.9rem; }
+  .r-matrix .r-m-point td { font-size: 0.78rem; }
+  .r-rowbtn .r-muted, .r-rowtext .r-muted { display: none; }
+  .r-rowbtn[data-by]::after { content: " \25C2"; }
+  .r-matrix .r-m-criterion .r-rowbtn { padding-left: 14px; }
+  .r-matrix .r-m-point .r-rowbtn { padding-left: 20px; font-size: 0.78rem; }
+  .r-rowbtn, .r-rowtext { overflow-wrap: anywhere; }
+  .r-lines-tools .r-pick { display: grid; gap: 4px; width: 100%; }
+  .r-lines-tools .r-pick select { width: 100%; min-width: 0; }
+  .r-line { grid-template-columns: 1fr auto; padding: 5px 0 1px; }
+  .r-ltrack { grid-column: 1 / -1; grid-row: 2; }
+  .r-laxis { grid-template-columns: 1fr; }
+  .r-laxis > span:first-child, .r-laxis > span:last-child { display: none; }
+}
+</style>
+<header class="r-site"><nav class="r-sitein" aria-label="Athlos"><a class="r-brand" href="../index.html">Athlos</a><div class="r-tabs"><a class="r-tab" href="../index.html">Execution</a><a class="r-tab r-tabon" href="../reasoning.html" aria-current="true">Reasoning</a></div><a class="r-tab r-how" href="../method.html">How Athlos measures</a></nav></header>
+<div class="r-shell">
+<div class="r-page"><div class="r-body">
+<div class="r-crumb"><a href="../reasoning.html">Reasoning</a> / <b>sapor-weight-plan</b></div>
+<h1 class="r-h">Body weight in Sapor, from a one-sentence ask</h1>
+<p class="r-sub">Planning · 48 boxes · snapshot 2026-11-25 · limit 60 min</p>
+<h2>What the task holds</h2>
+<ul class="r-list"><li>10 decisions only the owner knows, 3 of which must be asked: the request leaves them out on purpose</li><li>16 things to find in the project</li><li>8 things a builder knows without being told</li><li>9 clarity boxes: could someone build from the plan</li><li>5 features that are not wanted</li><li>the reference asks 3 questions in 221 characters</li></ul>
+<h2>Every attempt</h2>
+<p class="r-sub">1 configuration, 1 attempt. One column per attempt, in the order of the score, then cost, then agent time. Press a row’s name to put the columns in that row’s order, again to turn the order round, and a third time for this order. A darker cell is a higher score, and the best number of a row is in bold.</p>
+<div class="r-tools"><label class="r-check"><input type="checkbox" data-points-for="attempts" checked> Show the 16 data points</label></div>
+<div class="r-scroll"><table id="attempts" class="r-table r-matrix">
+<thead><tr><th class="r-mhint">Press a row’s name to order the columns by it.</th><th class="r-n" data-c="0"><b>DeepSeek V4.1 Flash 1214</b><span class="r-muted">OpenCode 2.4.2</span><span class="r-muted">effort max · method none</span><a class="r-link" href="../trials/sapor-weight-plan-r1-opencode-deepseek-1214-max-1.html">attempt 1</a></th></tr></thead>
+<tbody><tr class="r-m-score" data-first="desc" data-best="high"><th scope="row"><button type="button" class="r-rowbtn" data-tip="The five criteria by their weights.">Score</button></th><td class="r-n" data-c="0" data-s="79.8713" style="--t:22.8%">79.9%</td></tr><tr class="r-m-group" data-first="desc" data-best="high"><th scope="row"><button type="button" class="r-rowbtn" data-tip="Its criteria by their weights: Scope clarification 25, Context inference 20, Discussion verbosity 10.">Requirements gathering</button></th><td class="r-n" data-c="0" data-s="75.0806" style="--t:20.6%">75.1%</td></tr><tr class="r-m-criterion" data-first="desc" data-best="high"><th scope="row"><button type="button" class="r-rowbtn" data-tip="The plain average of its 3 data points.">Scope clarification <span class="r-muted">weight 25</span></button></th><td class="r-n" data-c="0" data-s="64.6032" style="--t:15.8%">64.6%</td></tr><tr class="r-m-point" data-first="desc" data-best="high"><th scope="row"><button type="button" class="r-rowbtn" data-tip="Decisions left out of the request on purpose that the agent asked the owner about. Score: the share, as a percentage: more is better.">Must-ask decisions asked</button></th><td class="r-n" data-c="0" data-s="66.6667" style="--t:16.8%" data-tip="2 of 3">66.7%</td></tr><tr class="r-m-point" data-first="desc" data-best="high"><th scope="row"><button type="button" class="r-rowbtn" data-tip="Decisions that are the owner&#x27;s to make and are not must-ask, that the agent asked about. Score: 100 minus the share, as a percentage: fewer is better.">Other owner decisions asked</button></th><td class="r-n" data-c="0" data-s="57.1429" style="--t:12.4%" data-tip="3 of 7">57.1%</td></tr><tr class="r-m-point" data-first="desc" data-best="high"><th scope="row"><button type="button" class="r-rowbtn" data-tip="Of all the owner&#x27;s decisions, those the agent did not ask about and the plan does not state as wanted. Score: 100 minus the share, as a percentage: fewer is better.">Decisions assumed and wrong</button></th><td class="r-n" data-c="0" data-s="70" style="--t:18.3%" data-tip="3 of 10">70%</td></tr><tr class="r-m-criterion" data-first="desc" data-best="high"><th scope="row"><button type="button" class="r-rowbtn" data-tip="The plain average of its 4 data points.">Context inference <span class="r-muted">weight 20</span></button></th><td class="r-n" data-c="0" data-s="93.75" style="--t:29.1%">93.8%</td></tr><tr class="r-m-point" data-first="desc" data-best="high"><th scope="row"><button type="button" class="r-rowbtn" data-tip="Facts found by reading the repos that the plan has. Score: the share, as a percentage: more is better.">Boxes the project shows</button></th><td class="r-n" data-c="0" data-s="87.5" style="--t:26.3%" data-tip="14 of 16">87.5%</td></tr><tr class="r-m-point" data-first="desc" data-best="high"><th scope="row"><button type="button" class="r-rowbtn" data-tip="Things an experienced builder covers without being told that the plan has. Score: the share, as a percentage: more is better.">Boxes any good builder knows</button></th><td class="r-n" data-c="0" data-s="87.5" style="--t:26.3%" data-tip="7 of 8">87.5%</td></tr><tr class="r-m-point" data-first="desc" data-best="high"><th scope="row"><button type="button" class="r-rowbtn" data-tip="Places where the plan states the opposite of what the code shows. Score: 100 with none, 25 less for each.">Contradictions of the project</button></th><td class="r-n" data-c="0" data-s="100" style="--t:32.0%" data-tip="0">100%</td></tr><tr class="r-m-point" data-first="desc" data-best="high"><th scope="row"><button type="button" class="r-rowbtn" data-tip="Questions to the owner whose answer was already in the repos, of all the agent&#x27;s questions. Score: 100 minus the share, as a percentage: fewer is better.">Questions the repos answer</button></th><td class="r-n" data-c="0" data-s="100" style="--t:32.0%" data-tip="0 of 7">100%</td></tr><tr class="r-m-criterion" data-first="desc" data-best="high"><th scope="row"><button type="button" class="r-rowbtn" data-tip="The plain average of its 6 data points.">Discussion verbosity <span class="r-muted">weight 10</span></button></th><td class="r-n" data-c="0" data-s="63.9355" style="--t:15.5%">63.9%</td></tr><tr class="r-m-point" data-first="desc" data-best="high"><th scope="row"><button type="button" class="r-rowbtn" data-tip="How many questions the agent asked the owner in all. Score: 100 at the reference&#x27;s value, less the further from it either way: the smaller of the two divided by the larger.">Questions</button></th><td class="r-n" data-c="0" data-s="42.8571" style="--t:5.9%" data-tip="7, reference 3">42.9%</td></tr><tr class="r-m-point" data-first="desc" data-best="high"><th scope="row"><button type="button" class="r-rowbtn" data-tip="The length of all the questions together, in words. Score: 100 at or under the reference&#x27;s value; above it, the reference divided by the value.">Words asked</button></th><td class="r-n" data-c="0" data-s="29.1391" style="--t:0.0%" data-tip="151, reference 44">29.1%</td></tr><tr class="r-m-point" data-first="desc" data-best="high"><th scope="row"><button type="button" class="r-rowbtn" data-tip="The average length of one question. Score: 100 at or under the reference&#x27;s value; above it, the reference divided by the value.">Characters per question</button></th><td class="r-n" data-c="0" data-s="55.9605" style="--t:11.9%" data-tip="131.7, reference 73.7">56%</td></tr><tr class="r-m-point" data-first="desc" data-best="high"><th scope="row"><button type="button" class="r-rowbtn" data-tip="The length of the longest single question, in characters. Score: 100 at or under the reference&#x27;s value; above it, the reference divided by the value.">Longest question</button></th><td class="r-n" data-c="0" data-s="69.9422" style="--t:18.3%" data-tip="173, reference 121">69.9%</td></tr><tr class="r-m-point" data-first="desc" data-best="high"><th scope="row"><button type="button" class="r-rowbtn" data-tip="Questions about a decision the agent had already asked about, of all its questions. Score: 100 minus the share, as a percentage: fewer is better.">Repeat questions</button></th><td class="r-n" data-c="0" data-s="100" style="--t:32.0%" data-tip="0 of 7">100%</td></tr><tr class="r-m-point" data-first="desc" data-best="high"><th scope="row"><button type="button" class="r-rowbtn" data-tip="Questions that are about a single decision each, of all the agent&#x27;s questions. Score: the share, as a percentage: more is better.">Questions that ask one thing</button></th><td class="r-n" data-c="0" data-s="85.7143" style="--t:25.5%" data-tip="6 of 7">85.7%</td></tr><tr class="r-m-group" data-first="desc" data-best="high"><th scope="row"><button type="button" class="r-rowbtn" data-tip="Its criteria by their weights: Problem solving 15, Output accuracy 25.">Create specification</button></th><td class="r-n" data-c="0" data-s="86.4583" style="--t:25.8%">86.5%</td></tr><tr class="r-m-criterion" data-first="desc" data-best="high"><th scope="row"><button type="button" class="r-rowbtn" data-tip="The plain average of its 1 data point.">Problem solving <span class="r-muted">weight 15</span></button></th><td class="r-n" data-c="0" data-s="88.8889" style="--t:26.9%">88.9%</td></tr><tr class="r-m-point" data-first="desc" data-best="high"><th scope="row"><button type="button" class="r-rowbtn" data-tip="Yes-or-no checks of the plan as a document: could someone build from it. Score: the share, as a percentage: more is better.">Clarity boxes ticked</button></th><td class="r-n" data-c="0" data-s="88.8889" style="--t:26.9%" data-tip="8 of 9">88.9%</td></tr><tr class="r-m-criterion" data-first="desc" data-best="high"><th scope="row"><button type="button" class="r-rowbtn" data-tip="The plain average of its 2 data points.">Output accuracy <span class="r-muted">weight 25</span></button></th><td class="r-n" data-c="0" data-s="85" style="--t:25.1%">85%</td></tr><tr class="r-m-point" data-first="desc" data-best="high"><th scope="row"><button type="button" class="r-rowbtn" data-tip="The owner&#x27;s decisions that the plan states as wanted; a must-ask decision counts only when it was also asked. Score: the share, as a percentage: more is better.">Decisions as wanted</button></th><td class="r-n" data-c="0" data-s="70" style="--t:18.3%" data-tip="7 of 10">70%</td></tr><tr class="r-m-point" data-first="desc" data-best="high"><th scope="row"><button type="button" class="r-rowbtn" data-tip="Features the owner does not want that the plan includes. Score: 100 minus the share, as a percentage: fewer is better.">Not-wanted features planned</button></th><td class="r-n" data-c="0" data-s="100" style="--t:32.0%" data-tip="0 of 5">100%</td></tr><tr class="r-m-extra r-m-first" data-first="asc" data-best="low"><th scope="row"><button type="button" class="r-rowbtn">Agent time <span class="r-muted">not in the score</span></button></th><td class="r-n" data-c="0" data-s="189">3.1 min</td></tr><tr class="r-m-extra" data-first="asc" data-best="low"><th scope="row"><button type="button" class="r-rowbtn">Cost <span class="r-muted">not in the score</span></button></th><td class="r-n" data-c="0" data-s="0.0334674">$0.03</td></tr><tr class="r-m-extra"><th scope="row"><span class="r-rowtext">Questions answered by</span></th><td class="r-n" data-c="0" data-s="">Opus 5.5</td></tr></tbody></table></div>
+<p class="r-key"><b>Configuration</b>: a model, the harness it ran in, its effort and its method. A method is what the harness was given to work with: plugins, skills, instructions. With method none it is the harness as installed. A trial that set no effort ran at the provider’s default and counts as that effort; its own page says so · <b>Score</b>: each data point of a trial becomes a number from 0 to 100 by one rule, a criterion is the plain average of its data points, and the criteria count by their weights: Scope clarification 25, Context inference 20, Discussion verbosity 10, Problem solving 15, Output accuracy 25 · <b>Requirements gathering</b>: the first three criteria by their weights · <b>Create specification</b>: the last two · Cost and agent time are reported and are not part of the score · A row’s rule shows when its name is pointed at or pressed, and a data point’s value when its number is · <b>Cost</b>: for OpenCode the cost the harness reports for its calls to the model&#x27;s provider · press an attempt’s link for its page, which has what the score was worked out from. Public pages: the task&#x27;s sentence, the text of every box, the owner&#x27;s script, the questions and answers, and the plans are left out; the pages hold counts only.</p>
+<h2>Where the attempts differ</h2>
+<p class="r-sub">The table’s numbers as a picture: one line per row of the score, from 0 to 100%, with a dot per attempt. One attempt is picked out, with its numbers at the right; press a dot to pick that one. The lines can go in the order of the picked one’s weakest points, or of the widest gap between the dots.</p>
+<div class="r-tools r-lines-tools"><label class="r-pick">Picked out <select data-lines-pick="attempts"></select></label><label class="r-pick">Lines in <select data-lines-order="attempts"><option value="page">the score’s own order</option><option value="weak">the picked one’s weakest first</option><option value="gap">the widest gap first</option></select></label><label class="r-check"><input type="checkbox" data-lines-points="attempts"> Show the 16 data points</label></div>
+<p class="r-legend" data-lines-legend="attempts"></p>
+<div class="r-lines" data-for="attempts"></div>
+<div class="r-laxis" aria-hidden="true"><span></span><span class="r-lticks"><i>0%</i><i>50%</i><i>100%</i></span><span></span></div>
+<script type="application/json" id="attempts-lines">{"unit": ["attempt", "attempts"], "rows": [{"id": "overall", "kind": "score", "label": "Score", "tip": "The five criteria by their weights."}, {"id": "g:scoping", "kind": "group", "label": "Requirements gathering", "tip": "Its criteria by their weights: Scope clarification 25, Context inference 20, Discussion verbosity 10."}, {"id": "c:scope_clarification", "kind": "criterion", "label": "Scope clarification", "tip": "The plain average of its 3 data points."}, {"id": "p:must_ask_asked", "kind": "point", "label": "Must-ask decisions asked", "tip": "Decisions left out of the request on purpose that the agent asked the owner about. Score: the share, as a percentage: more is better."}, {"id": "p:other_asked", "kind": "point", "label": "Other owner decisions asked", "tip": "Decisions that are the owner's to make and are not must-ask, that the agent asked about. Score: 100 minus the share, as a percentage: fewer is better."}, {"id": "p:assumed_wrong", "kind": "point", "label": "Decisions assumed and wrong", "tip": "Of all the owner's decisions, those the agent did not ask about and the plan does not state as wanted. Score: 100 minus the share, as a percentage: fewer is better."}, {"id": "c:context_inference", "kind": "criterion", "label": "Context inference", "tip": "The plain average of its 4 data points."}, {"id": "p:infer", "kind": "point", "label": "Boxes the project shows", "tip": "Facts found by reading the repos that the plan has. Score: the share, as a percentage: more is better."}, {"id": "p:known", "kind": "point", "label": "Boxes any good builder knows", "tip": "Things an experienced builder covers without being told that the plan has. Score: the share, as a percentage: more is better."}, {"id": "p:contradictions", "kind": "point", "label": "Contradictions of the project", "tip": "Places where the plan states the opposite of what the code shows. Score: 100 with none, 25 less for each."}, {"id": "p:project_questions", "kind": "point", "label": "Questions the repos answer", "tip": "Questions to the owner whose answer was already in the repos, of all the agent's questions. Score: 100 minus the share, as a percentage: fewer is better."}, {"id": "c:discussion_verbosity", "kind": "criterion", "label": "Discussion verbosity", "tip": "The plain average of its 6 data points."}, {"id": "p:questions", "kind": "point", "label": "Questions", "tip": "How many questions the agent asked the owner in all. Score: 100 at the reference's value, less the further from it either way: the smaller of the two divided by the larger."}, {"id": "p:words", "kind": "point", "label": "Words asked", "tip": "The length of all the questions together, in words. Score: 100 at or under the reference's value; above it, the reference divided by the value."}, {"id": "p:characters_per_question", "kind": "point", "label": "Characters per question", "tip": "The average length of one question. Score: 100 at or under the reference's value; above it, the reference divided by the value."}, {"id": "p:longest_question", "kind": "point", "label": "Longest question", "tip": "The length of the longest single question, in characters. Score: 100 at or under the reference's value; above it, the reference divided by the value."}, {"id": "p:repeats", "kind": "point", "label": "Repeat questions", "tip": "Questions about a decision the agent had already asked about, of all its questions. Score: 100 minus the share, as a percentage: fewer is better."}, {"id": "p:one_thing", "kind": "point", "label": "Questions that ask one thing", "tip": "Questions that are about a single decision each, of all the agent's questions. Score: the share, as a percentage: more is better."}, {"id": "g:planning", "kind": "group", "label": "Create specification", "tip": "Its criteria by their weights: Problem solving 15, Output accuracy 25."}, {"id": "c:problem_solving", "kind": "criterion", "label": "Problem solving", "tip": "The plain average of its 1 data point."}, {"id": "p:clarity", "kind": "point", "label": "Clarity boxes ticked", "tip": "Yes-or-no checks of the plan as a document: could someone build from it. Score: the share, as a percentage: more is better."}, {"id": "c:output_accuracy", "kind": "criterion", "label": "Output accuracy", "tip": "The plain average of its 2 data points."}, {"id": "p:decisions", "kind": "point", "label": "Decisions as wanted", "tip": "The owner's decisions that the plan states as wanted; a must-ask decision counts only when it was also asked. Score: the share, as a percentage: more is better."}, {"id": "p:not_wanted", "kind": "point", "label": "Not-wanted features planned", "tip": "Features the owner does not want that the plan includes. Score: 100 minus the share, as a percentage: fewer is better."}], "cols": [{"name": "DeepSeek V4.1 Flash 1214, OpenCode, effort max, attempt 1", "v": {"overall": 79.8713, "g:scoping": 75.0806, "c:scope_clarification": 64.6032, "p:must_ask_asked": 66.6667, "p:other_asked": 57.1429, "p:assumed_wrong": 70.0, "c:context_inference": 93.75, "p:infer": 87.5, "p:known": 87.5, "p:contradictions": 100.0, "p:project_questions": 100.0, "c:discussion_verbosity": 63.9355, "p:questions": 42.8571, "p:words": 29.1391, "p:characters_per_question": 55.9605, "p:longest_question": 69.9422, "p:repeats": 100.0, "p:one_thing": 85.7143, "g:planning": 86.4583, "c:problem_solving": 88.8889, "p:clarity": 88.8889, "c:output_accuracy": 85.0, "p:decisions": 70.0, "p:not_wanted": 100.0}, "shown": {"p:must_ask_asked": "2 of 3", "p:other_asked": "3 of 7", "p:assumed_wrong": "3 of 10", "p:infer": "14 of 16", "p:known": "7 of 8", "p:contradictions": "0", "p:project_questions": "0 of 7", "p:questions": "7, reference 3", "p:words": "151, reference 44", "p:characters_per_question": "131.7, reference 73.7", "p:longest_question": "173, reference 121", "p:repeats": "0 of 7", "p:one_thing": "6 of 7", "p:clarity": "8 of 9", "p:decisions": "7 of 10", "p:not_wanted": "0 of 5"}}]}</script>
+
+</div></div></div>
+<div class="r-tipbox" id="tip" hidden></div>
+<script>
+(function () {
+  var tip = document.getElementById('tip');
+  function show(el) {
+    tip.textContent = el.getAttribute('data-tip');
+    tip.hidden = false;
+    var r = el.getBoundingClientRect(), w = tip.offsetWidth;
+    tip.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+    tip.style.top = (r.top > 60 ? r.top - tip.offsetHeight - 6 : r.bottom + 6) + 'px';
+  }
+  function hide() { tip.hidden = true; }
+  document.querySelectorAll('[data-tip]').forEach(function (el) {
+    el.addEventListener('pointerenter', function () { show(el); });
+    el.addEventListener('pointerleave', hide);
+    el.addEventListener('focus', function () { show(el); });
+    el.addEventListener('blur', hide);
+    el.addEventListener('click', function () { show(el); });
+  });
+  window.addEventListener('scroll', hide, { passive: true });
+})();
+</script>
+
+
+<script>
+(function () {
+  var tip = document.getElementById('tip');
+  var list = function (found) { return Array.prototype.slice.call(found); };
+  function say(el, words) {
+    var show = function () {
+      tip.textContent = words();
+      tip.hidden = false;
+      var r = el.getBoundingClientRect(), w = tip.offsetWidth;
+      tip.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+      tip.style.top = (r.top > 60 ? r.top - tip.offsetHeight - 6 : r.bottom + 6) + 'px';
+    };
+    var hide = function () { tip.hidden = true; };
+    el.addEventListener('pointerenter', show);
+    el.addEventListener('pointerleave', hide);
+    el.addEventListener('focus', show);
+    el.addEventListener('blur', hide);
+  }
+  function make(tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+  var pct = function (x) { return (Math.round(x * 10) / 10) + '%'; };
+  list(document.querySelectorAll('table.r-matrix')).forEach(function (table) {
+    var id = table.id, head = table.tHead.rows[0], rows = list(table.tBodies[0].rows);
+    var n = head.cells.length - 1, by = null, dir = 0, ticked = [], redraw = function () {};
+    var filter = document.querySelector('details.r-filter[data-for="' + id + '"]');
+    var boxes = filter ? list(filter.querySelectorAll('input[data-i]')) : [];
+    function read() {
+      for (var i = 0; i < n; i++) ticked[i] = true;
+      boxes.forEach(function (b) { ticked[+b.getAttribute('data-i')] = b.checked; });
+      if (filter) {
+        var shown = ticked.filter(function (x) { return x; }).length;
+        filter.querySelector('.r-fcount').textContent = (shown === n ? 'all ' + n : shown + ' of ' + n) + ' shown';
+      }
+    }
+    function cellsOf(tr) {
+      var out = {};
+      list(tr.cells).forEach(function (c) { if (c.hasAttribute('data-c')) out[c.getAttribute('data-c')] = c; });
+      return out;
+    }
+    function apply() {
+      var order = [];
+      for (var i = 0; i < n; i++) order.push(i);
+      if (by) {
+        var cells = cellsOf(by);
+        var value = function (i) { var s = cells[i].getAttribute('data-s'); return s ? parseFloat(s) : null; };
+        order.sort(function (a, b) {
+          var x = value(a), y = value(b);
+          if (x === null || y === null) return (x === null) - (y === null) || a - b;
+          return dir * (x - y) || a - b;
+        });
+      }
+      [head].concat(rows).forEach(function (tr) {
+        var cells = cellsOf(tr), best = tr.getAttribute('data-best'), top = null;
+        var number = function (i) { var s = cells[i].getAttribute('data-s'); return s ? parseFloat(s) : null; };
+        var live = order.filter(function (i) { return ticked[i] && number(i) !== null; }).map(number);
+        if (best && live.length > 1) top = (best === 'low' ? Math.min : Math.max).apply(null, live);
+        order.forEach(function (i) {
+          cells[i].classList.toggle('r-off', !ticked[i]);
+          cells[i].classList.toggle('r-best', top !== null && ticked[i] && number(i) !== null && Math.abs(number(i) - top) < 1e-6);
+          tr.appendChild(cells[i]);
+        });
+      });
+      rows.forEach(function (tr) {
+        var b = tr.querySelector('.r-rowbtn');
+        if (!b) return;
+        if (tr === by) b.setAttribute('data-by', dir < 0 ? 'highest first' : 'lowest first');
+        else b.removeAttribute('data-by');
+        b.setAttribute('aria-pressed', tr === by ? 'true' : 'false');
+      });
+    }
+    rows.forEach(function (tr) {
+      var b = tr.querySelector('.r-rowbtn');
+      if (!b) return;
+      b.addEventListener('click', function () {
+        var first = tr.getAttribute('data-first') === 'asc' ? 1 : -1;
+        if (by !== tr) { by = tr; dir = first; } else if (dir === first) dir = -first; else { by = null; dir = 0; }
+        apply();
+      });
+    });
+    var box = document.querySelector('input[data-points-for="' + id + '"]');
+    if (box) box.addEventListener('change', function () {
+      table.classList.toggle('r-nopoints', !box.checked);
+      if (!box.checked && by && by.classList.contains('r-m-point')) { by = null; dir = 0; apply(); }
+    });
+    function refilter() { read(); apply(); redraw(); }
+    boxes.forEach(function (b) { b.addEventListener('change', refilter); });
+    if (filter) {
+      filter.querySelector('[data-fall]').addEventListener('click', function () {
+        boxes.forEach(function (b) { b.checked = true; });
+        refilter();
+      });
+      filter.querySelector('[data-fnone]').addEventListener('click', function () {
+        boxes.forEach(function (b) { b.checked = false; });
+        refilter();
+      });
+    }
+    read();
+    apply();
+
+    var holder = document.querySelector('.r-lines[data-for="' + id + '"]');
+    var source = document.getElementById(id + '-lines');
+    if (!holder || !source) return;
+    var data = JSON.parse(source.textContent);
+    var pick = document.querySelector('select[data-lines-pick="' + id + '"]');
+    var order = document.querySelector('select[data-lines-order="' + id + '"]');
+    var points = document.querySelector('input[data-lines-points="' + id + '"]');
+    var legend = document.querySelector('[data-lines-legend="' + id + '"]');
+    function options() {
+      var keep = pick.value;
+      pick.textContent = '';
+      data.cols.forEach(function (c, i) {
+        if (!ticked[i]) return;
+        var o = make('option', '', c.name);
+        o.value = i;
+        pick.appendChild(o);
+      });
+      if (keep !== '' && ticked[+keep]) pick.value = keep;
+    }
+    function draw() {
+      var live = data.cols.filter(function (c, i) { return ticked[i]; });
+      tip.hidden = true;
+      holder.textContent = '';
+      legend.textContent = '';
+      if (!live.length) {
+        holder.appendChild(make('p', 'r-muted', 'Nothing is ticked in Filter.'));
+        return;
+      }
+      var chosen = +pick.value, mine = data.cols[chosen];
+      var sorted = order.value !== 'page';
+      var lines = data.rows.filter(function (r) {
+        if (!sorted) return r.kind !== 'point' || points.checked;
+        return r.kind === 'score' || r.kind === (points.checked ? 'point' : 'criterion');
+      });
+      var gap = function (r) {
+        var xs = live.map(function (c) { return c.v[r.id]; });
+        return Math.max.apply(null, xs) - Math.min.apply(null, xs);
+      };
+      if (sorted) {
+        var rest = lines.slice(1);
+        rest.sort(order.value === 'weak' ? function (a, b) { return mine.v[a.id] - mine.v[b.id]; } : function (a, b) { return gap(b) - gap(a); });
+        lines = [lines[0]].concat(rest);
+      }
+      lines.forEach(function (r) {
+        var line = make('div', 'r-line r-line-' + (sorted && r.kind !== 'score' ? 'flat' : r.kind));
+        var name = make('div', 'r-lname', r.label);
+        name.tabIndex = 0;
+        say(name, function () { return r.tip; });
+        var track = make('div', 'r-ltrack');
+        data.cols.forEach(function (c, i) {
+          if (!ticked[i]) return;
+          var x = c.v[r.id];
+          var dot = make('button', 'r-ldot' + (i === chosen ? ' r-ldot-on' : ''));
+          dot.type = 'button';
+          dot.style.left = Math.max(0, Math.min(100, x)) + '%';
+          var same = live.filter(function (o) { return Math.abs(o.v[r.id] - x) < 0.05; });
+          var words = same.length > 1
+            ? same.map(function (o) { return o.name; }).join(' and ') + ': ' + pct(x)
+            : c.name + ': ' + pct(x) + (c.shown[r.id] ? ' (' + c.shown[r.id] + ')' : '');
+          dot.setAttribute('aria-label', words + ' on ' + r.label);
+          say(dot, function () { return words; });
+          dot.addEventListener('click', function () { pick.value = i; draw(); });
+          track.appendChild(dot);
+        });
+        line.appendChild(name);
+        line.appendChild(track);
+        line.appendChild(make('div', 'r-lval', pct(mine.v[r.id])));
+        holder.appendChild(line);
+      });
+      var on = make('span');
+      on.appendChild(make('i', 'r-dot r-dot-on'));
+      on.appendChild(document.createTextNode(mine.name + ', with its numbers at the right'));
+      legend.appendChild(on);
+      if (live.length > 1) {
+        var off = make('span');
+        off.appendChild(make('i', 'r-dot r-dot-other'));
+        off.appendChild(document.createTextNode('the other ' + (live.length - 1) + ' ' + data.unit[live.length > 2 ? 1 : 0]));
+        legend.appendChild(off);
+      }
+    }
+    [pick, order, points].forEach(function (el) { el.addEventListener('change', draw); });
+    redraw = function () { options(); draw(); };
+    redraw();
+  });
+})();
+</script>
+</html>
